@@ -8,8 +8,8 @@ categories: [AI]
 import { DemoShell } from '@/components/helper/demo-shell'
 import { SimpleWebSearch } from '../demos/build-agent-4/simple-web-search'
 import { WebSearch } from '../demos/build-agent-4/web-search'
-import { WebSearchWithTime } from '../demos/build-agent-4/web-search-with-time'
 import { WebSearchWithReferences } from '../demos/build-agent-4/web-search-with-references'
+import { WebSearchWithTime } from '../demos/build-agent-4/web-search-with-time'
 
 截至上篇，我们完成了 Agent Skills 的实现。本章继续扩展 Agent，添加联网搜索功能。
 
@@ -53,11 +53,17 @@ const tavilyClient = tavily({ apiKey: process.env.AI_TAVILY_API_KEY })
 const web_search = tool({
   description: '从互联网上搜索信息，就像使用 Google 一样。返回包含摘要的搜索结果列表。',
   inputSchema: z.object({
-    query: z.string().min(1)
-      .describe('要搜索的关键词或问题，尽量简短、明确。'),
-    topic: z.enum(['general', 'news', 'finance']).optional()
+    query: z.string().min(1).describe('要搜索的关键词或问题，尽量简短、明确。'),
+    topic: z
+      .enum(['general', 'news', 'finance'])
+      .optional()
       .describe('搜索主题。一般场景用 general；新闻用 news；财经信息用 finance。'),
-    maxResults: z.int().min(1).max(10).optional().default(5)
+    maxResults: z
+      .int()
+      .min(1)
+      .max(10)
+      .optional()
+      .default(5)
       .describe('最多返回多少条结果，默认 5。'),
   }),
   execute: async ({ query, topic, maxResults }) => {
@@ -109,7 +115,10 @@ const result = streamText({
   {message.parts.map((part, index) => {
     switch (part.type) {
       case 'tool-web_search': {
-        const output = part.output as { error?: string; results?: { title?: string; url?: string }[] }
+        const output = part.output as {
+          error?: string
+          results?: { title?: string; url?: string }[]
+        }
 
         return (
           <Tool defaultOpen={false} key={`${message.id}-${index}`}>
@@ -119,17 +128,16 @@ const result = streamText({
               {part.errorText && <div>{part.errorText}</div>}
               {output?.error && <div>{output.error}</div>}
 
-              {output?.results?.length ? (
-                output.results.map((result, resultIndex) => (
-                  <div key={result.url ?? resultIndex}>
-                    <a href={result.url} rel="noreferrer" target="_blank">
-                      {result.title || result.url}
-                    </a>
-                  </div>
-                ))
-              ) : (
-                part.state === 'output-available' && !output?.error && <div>没有找到相关结果。</div>
-              )}
+              {output?.results?.length
+                ? output.results.map((result, resultIndex) => (
+                    <div key={result.url ?? resultIndex}>
+                      <a href={result.url} rel="noreferrer" target="_blank">
+                        {result.title || result.url}
+                      </a>
+                    </div>
+                  ))
+                : part.state === 'output-available' &&
+                  !output?.error && <div>没有找到相关结果。</div>}
             </ToolContent>
           </Tool>
         )
@@ -250,7 +258,6 @@ export async function POST(request: Request) {
     stream: toUIMessageStream({ stream: result.stream }),
   })
 }
-
 ```
 
 这样我们便完成了较为完整支持 “网络搜索” 的 Agent 的后端。
@@ -484,7 +491,7 @@ export async function POST(request: Request) {
 
 通过以下方式，向 Streamdown 中添加 `remark` 插件代码：
 
-```tsx {9,12}
+```tsx {9,11}
 import { defaultRemarkPlugins, Streamdown } from 'streamdown'
 
 function remarkCitations() {
@@ -495,14 +502,13 @@ function remarkCitations() {
 function MessageResponseWebSearch() {
   const remarkPlugins = [...streamdownRemarkPlugins, remarkCitations]
 
-  return (
-    <Streamdown remarkPlugins={remarkPlugins} />
-  )
+  return <Streamdown remarkPlugins={remarkPlugins} />
 }
 ```
 
 作为渲染 Markdown 的组件，它不能只接受 Markdown 内容，因为需要知道搜索结果的 Icon、标题、URL 信息，同样，这些信息也要透传给我们开发的 `remark` 插件；因此，需要改写代码以透传这些参数：
 
+{/* prettier-ignore */}
 ```tsx {11,20,24}
 import { defaultRemarkPlugins, Streamdown } from 'streamdown'
 
@@ -569,6 +575,7 @@ function remarkCitations({ citations }: Record<string, WebSearchCitation>) {
 }
 ```
 
+{/* prettier-ignore */}
 ```tsx [splitCitationText]
 const citationPattern = /\[cite:([a-zA-Z0-9_-]+)\]/g
 
@@ -635,6 +642,7 @@ type MarkdownNode = {
 这里的 `<citation>` 是我们的自定义元素，不能直接使用它。
 接下来，我们通过 Streamdown 的自定义组件渲染功能，把 `<citation>` 渲染为一个超链接标签：
 
+{/* prettier-ignore */}
 ```tsx {3-9,15,21-22}
 import { defaultRemarkPlugins, Streamdown, type StreamdownProps } from 'streamdown'
 
@@ -681,6 +689,7 @@ function MessageResponseWebSearch(props: { citations: Record<string, WebSearchCi
 
 ::: code-group
 
+{/* prettier-ignore */}
 ```tsx {7,19-21} [前端组件]
 import { useChat } from '@ai-sdk/react'
 import { useMemo } from 'react'
@@ -725,7 +734,7 @@ function Chat() {
 ```
 
 ```typescript [函数 getSearchCitations 实现]
-import { type UIMessage, type ToolUIPart } from 'ai'
+import { type ToolUIPart, type UIMessage } from 'ai'
 
 function getSearchCitations(messages: UIMessage[]): Record<string, WebSearchCitation> {
   const citations: Record<string, WebSearchCitation> = {}

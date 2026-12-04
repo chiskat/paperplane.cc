@@ -6,10 +6,10 @@ categories: [AI]
 ---
 
 import { DemoShell } from '@/components/helper/demo-shell'
-import { SimpleSkillList } from '../demos/build-agent-3/simple-skill'
-import { SimpleSkillChat } from '../demos/build-agent-3/simple-skill-chat'
 import { AgentSkillList } from '../demos/build-agent-3/agent-skill'
 import { AgentSkillChat } from '../demos/build-agent-3/agent-skill-chat'
+import { SimpleSkillList } from '../demos/build-agent-3/simple-skill'
+import { SimpleSkillChat } from '../demos/build-agent-3/simple-skill-chat'
 
 截至上篇，我们已经介绍了如何从零开始搭建一个支持双端工具调用的会话系统。
 本文基于之前的代码，实现 Agent Skills 功能。
@@ -121,9 +121,7 @@ if (skills.length > 0) {
 const read_skill = tool({
   description: '读取指定 Skill 的完整内容。当用户的需求匹配列表中的某个 Skill 时使用。',
   inputSchema: z.object({
-    name: z
-      .string()
-      .describe('需要读取的 Skill 名称，必须与已加载 Skill 列表中的 key 完全一致。'),
+    name: z.string().describe('需要读取的 Skill 名称，必须与已加载 Skill 列表中的 key 完全一致。'),
   }),
   execute: async ({ name }) => {
     const skill = skills.find(skill => skill.name === name)
@@ -229,11 +227,15 @@ const read_skill = tool({
   description:
     '读取指定 Skill 的内容。可按名称读取列表中的 Skill，或按超链接的路径读取引用的文档（通常位于 references/ 下）。',
   inputSchema: z.object({
-    name: z
+    name: z.string().describe('需要读取的 Skill 名称，必须与已加载 Skill 列表中的 name 完全一致。'),
+    path: z
       .string()
-      .describe('需要读取的 Skill 名称，必须与已加载 Skill 列表中的 name 完全一致。'),
-    path: z.string().trim().min(1).optional()
-      .describe('可选。需要读取的相对路径，例如 references/some_file.md。不传时读取该 Skill 的主文档。'),
+      .trim()
+      .min(1)
+      .optional()
+      .describe(
+        '可选。需要读取的相对路径，例如 references/some_file.md。不传时读取该 Skill 的主文档。'
+      ),
   }),
   execute: async ({ name, path }) => {
     const skill = parsedSkills.find(skill => skill.name === name)

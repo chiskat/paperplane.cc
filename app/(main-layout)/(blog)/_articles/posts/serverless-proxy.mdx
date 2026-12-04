@@ -53,9 +53,7 @@ import axios from 'axios'
 import { HttpsProxyAgent } from 'https-proxy-agent'
 
 const client = axios.create({
-  httpsAgent: new HttpsProxyAgent(
-    'https://username:password@example.com:1234'
-  ),
+  httpsAgent: new HttpsProxyAgent('https://username:password@example.com:1234'),
 })
 ```
 
@@ -68,9 +66,7 @@ import { HttpsProxyAgent } from 'https-proxy-agent'
 import OpenAI from 'openai'
 
 const openAI = new OpenAI({
-  httpsAgent: new HttpsProxyAgent(
-    'https://username:password@example.com:1234'
-  )
+  httpsAgent: new HttpsProxyAgent('https://username:password@example.com:1234'),
   // 其它配置 ...
 })
 ```
@@ -554,17 +550,19 @@ Google 会识别来自 curl 的请求，返回内容是一个简单的 `<a>`，�
 
 ```typescript
 const express = require('express')
-const { createProxyMiddleware } = require('http-proxy-middleware');
+const { createProxyMiddleware } = require('http-proxy-middleware')
 
 const app = express()
 
-app.use('/',
+app.use(
+  '/',
   createProxyMiddleware({
-    target: 'https://openrouter.ai/api', changeOrigin: true,
+    target: 'https://openrouter.ai/api',
+    changeOrigin: true,
   })
-);
+)
 
-app.listen(9000, () => { })
+app.listen(9000, () => {})
 ```
 
 然后，在在线 IDE 中打开终端，运行 `cd src` 进入目录，然后运行 `npm add express http-proxy-middleware` 添加依赖项；

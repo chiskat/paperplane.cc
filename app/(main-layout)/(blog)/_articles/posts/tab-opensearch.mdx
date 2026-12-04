@@ -77,13 +77,18 @@ Edge 浏览器则没有这个问题，所有网站是默认激活的。别的浏
 OpenSearch 规定，如果一个网站想实现快捷搜索功能，需要在 `<head>` 标签内放置如下一个标签：
 
 ```html
-<link type="application/opensearchdescription+xml" rel="search" href="定义文件的地址"/>
+<link type="application/opensearchdescription+xml" rel="search" href="定义文件的地址" />
 ```
 
 例如，百度的标签是这样的：
 
 ```html
-<link rel="search" type="application/opensearchdescription+xml" href="/content-search.xml" title="百度" />
+<link
+  rel="search"
+  type="application/opensearchdescription+xml"
+  href="/content-search.xml"
+  title="百度"
+/>
 ```
 
 其 `href` 属性指向一个 OpenSearch 规则的 xml 描述文件的地址。

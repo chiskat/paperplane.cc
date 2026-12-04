@@ -44,7 +44,7 @@ function* generator() {
 我们可以利用 `...` 展开运算符来测试生成器函数的值：
 
 ```js
-[...generator()]
+;[...generator()]
 // → [1, 2, 3]
 ```
 
@@ -113,14 +113,14 @@ generatorResult.next()
 const iteratorObject = {
   next() {
     return { value: undefined, done: true }
-  }
+  },
 }
 ```
 
 然后，通过 `...` 展开运算符对它进行测试：
 
 ```js
-[...iteratorObject]
+;[...iteratorObject]
 // → Uncaught TypeError: iteratorObject is not iterable
 ```
 
@@ -157,20 +157,20 @@ const iteratorObject = {
 const iteratorObject = {
   next() {
     return { value: undefined, done: true }
-  }
+  },
 }
 
 const iterableObject = {
   [Symbol.iterator]() {
     return iteratorObject
-  }
+  },
 }
 ```
 
 然后进行测试：
 
 ```js
-[...iterableObject]
+;[...iterableObject]
 // → []
 ```
 
@@ -190,20 +190,20 @@ const iteratorObject = {
   next() {
     this._num = this._num + 1
     return { value: this._num, done: this._num > 3 }
-  }
+  },
 }
 
 const iterableObject = {
   [Symbol.iterator]() {
     return iteratorObject
-  }
+  },
 }
 ```
 
 然后进行测试：
 
 ```js
-[...iterableObject]
+;[...iterableObject]
 // → [1, 2, 3]
 ```
 
@@ -221,14 +221,14 @@ const iterableObject = {
     yield 1
     yield 2
     yield 3
-  }
+  },
 }
 ```
 
 打印输出：
 
 ```js
-[...iterableObject]
+;[...iterableObject]
 // → [1, 2, 3]
 ```
 
@@ -264,14 +264,14 @@ const iteratorObject = {
   // 实现可迭代协议，返回自身即可
   [Symbol.iterator]() {
     return this
-  }
+  },
 }
 ```
 
 进行测试：
 
 ```js
-[...iteratorObject]
+;[...iteratorObject]
 // → [1, 2, 3]
 ```
 
@@ -311,7 +311,7 @@ generatorResult.next()
 进行第一次 `.next()` 操作后，我们不再继续，而是使用 `...` 展开它：
 
 ```js
-[...generatorResult]
+;[...generatorResult]
 // → [2, 3]
 ```
 
@@ -321,7 +321,7 @@ generatorResult.next()
 继续执行，结果显而易见：
 
 ```js
-[...generatorResult]
+;[...generatorResult]
 // → []
 ```
 
@@ -354,14 +354,14 @@ const proxiedArray = new Proxy(array, {
     }
 
     return Reflect.get(target, prop, receiver)
-  }
+  },
 })
 ```
 
 这里，`proxiedArray` 是一个被代理的数组，我们对它进行迭代操作：
 
 ```js
-[...proxiedArray]
+;[...proxiedArray]
 // →
 // [get] Symbol.iterator
 // [call] Symbol.iterator()
@@ -401,20 +401,20 @@ const proxiedArray = new Proxy(array, {
             }
 
             return Reflect.get(itTarget, itProp, itReceiver)
-          }
+          },
         })
       }
     }
 
     return Reflect.get(target, prop, receiver)
-  }
+  },
 })
 ```
 
 这里针对迭代器对象也进行了代理，我们运行测试代码查看输出：
 
 ```js
-[...proxiedArray]
+;[...proxiedArray]
 // →
 // [call] Symbol.iterator()
 //   [call] iterator.next() -> {value: 1, done: false}
@@ -478,7 +478,7 @@ function* generator() {
 测试它的输出：
 
 ```js
-[...generator()]
+;[...generator()]
 // →
 // undefined
 // undefined

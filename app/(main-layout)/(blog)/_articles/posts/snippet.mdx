@@ -207,24 +207,13 @@ canvas_binary_host_mirror=https://registry.npmmirror.com/-/binary/canvas
     "build": "react-app-rewired build",
     "eject": "react-scripts eject"
   },
-  "dependencies": {
-  },
-  "devDependencies": {
-  },
+  "dependencies": {},
+  "devDependencies": {},
   "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "production": [">0.2%", "not dead", "not op_mini all"],
+    "development": ["last 1 chrome version", "last 1 firefox version", "last 1 safari version"]
   }
 }
-
 ```
 
 ---
@@ -278,11 +267,7 @@ canvas_binary_host_mirror=https://registry.npmmirror.com/-/binary/canvas
   "compilerOptions": {
     "target": "es5",
     "module": "esnext",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -299,18 +284,11 @@ canvas_binary_host_mirror=https://registry.npmmirror.com/-/binary/canvas
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
+      "@/*": ["./src/*"]
     },
-    "typeRoots": [
-      "node_modules/@types",
-      "src/types/*"
-    ]
+    "typeRoots": ["node_modules/@types", "src/types/*"]
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }
 ```
 
@@ -457,15 +435,9 @@ tsc --module esnext --outDir es
 
 ```json
 {
-  "extends": [
-    "react-app",
-    "react-app/jest",
-    "plugin:prettier/recommended"
-  ],
-  "plugins": [
-  ],
-  "rules": {
-  }
+  "extends": ["react-app", "react-app/jest", "plugin:prettier/recommended"],
+  "plugins": [],
+  "rules": {}
 }
 ```
 
@@ -494,15 +466,9 @@ tsc --module esnext --outDir es
     "plugin:@typescript-eslint/recommended",
     "plugin:prettier/recommended"
   ],
-  "plugins": [
-  ],
-  "ignorePatterns": [
-    "dist/**",
-    "es/**",
-    "lib/**"
-  ],
-  "rules": {
-  }
+  "plugins": [],
+  "ignorePatterns": ["dist/**", "es/**", "lib/**"],
+  "rules": {}
 }
 ```
 
@@ -526,19 +492,14 @@ tsc --module esnext --outDir es
     // 测试工具，按需选用
     "mocha": true,
     "jest": true,
-    "jasmine": true,
+    "jasmine": true
   },
   "parserOptions": {
     "ecmaVersion": 2021
   },
-  "extends": [
-    "eslint:recommended",
-    "plugin:prettier/recommended"
-  ],
-  "plugins": [
-  ],
-  "rules": {
-  }
+  "extends": ["eslint:recommended", "plugin:prettier/recommended"],
+  "plugins": [],
+  "rules": {}
 }
 ```
 
@@ -747,9 +708,7 @@ export default [
 
 ```json
 {
-  "plugins": [
-    ["import", { "libraryName": "antd", "style": true }]
-  ]
+  "plugins": [["import", { "libraryName": "antd", "style": true }]]
 }
 ```
 
@@ -762,17 +721,23 @@ export default [
 ```json
 {
   "plugins": [
-    ["import", {
-      "libraryName": "@mui/material",
-      "libraryDirectory": "",
-      "camel2DashComponentName": false
-    }],
+    [
+      "import",
+      {
+        "libraryName": "@mui/material",
+        "libraryDirectory": "",
+        "camel2DashComponentName": false
+      }
+    ],
 
-    ["import", {
-      "libraryName": "@mui/icons-material",
-      "libraryDirectory": "",
-      "camel2DashComponentName": false
-    }]
+    [
+      "import",
+      {
+        "libraryName": "@mui/icons-material",
+        "libraryDirectory": "",
+        "camel2DashComponentName": false
+      }
+    ]
   ]
 }
 ```
@@ -782,17 +747,23 @@ export default [
 ```json
 {
   "plugins": [
-    ["import", {
-      "libraryName": "@material-ui/core",
-      "libraryDirectory": "esm",
-      "camel2DashComponentName": false
-    }],
+    [
+      "import",
+      {
+        "libraryName": "@material-ui/core",
+        "libraryDirectory": "esm",
+        "camel2DashComponentName": false
+      }
+    ],
 
-    ["import", {
-      "libraryName": "@material-ui/icons",
-      "libraryDirectory": "esm",
-      "camel2DashComponentName": false
-    }]
+    [
+      "import",
+      {
+        "libraryName": "@material-ui/icons",
+        "libraryDirectory": "esm",
+        "camel2DashComponentName": false
+      }
+    ]
   ]
 }
 ```
@@ -803,9 +774,7 @@ export default [
 
 ```json
 {
-  "plugins": [
-    ["lodash"]
-  ]
+  "plugins": [["lodash"]]
 }
 ```
 
@@ -814,11 +783,14 @@ export default [
 ```json
 {
   "plugins": [
-    ["import", {
-      "libraryName": "lodash",
-      "libraryDirectory": "",
-      "camel2DashComponentName": false
-    }]
+    [
+      "import",
+      {
+        "libraryName": "lodash",
+        "libraryDirectory": "",
+        "camel2DashComponentName": false
+      }
+    ]
   ]
 }
 ```
@@ -829,9 +801,7 @@ export default [
 
 ```json
 {
-  "plugins": [
-    ["@emotion"]
-  ]
+  "plugins": [["@emotion"]]
 }
 ```
 
@@ -841,9 +811,7 @@ export default [
 
 ```json
 {
-  "plugins": [
-    ["transform-remove-console"]
-  ]
+  "plugins": [["transform-remove-console"]]
 }
 ```
 
@@ -949,8 +917,8 @@ Vite 本身开箱即用，且有非常优秀的中文文档。此处仅给出一
 React 项目最简版本：
 
 ```typescript
-import react from '@vitejs/plugin-react'
 import path from 'path'
+import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -1034,12 +1002,12 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       less: {
-        math: "always",
+        math: 'always',
         relativeUrls: true,
-        javascriptEnabled: true
+        javascriptEnabled: true,
       },
     },
-  }
+  },
 })
 ```
 
@@ -1065,7 +1033,6 @@ export default defineConfig(({ mode, command }) => {
     // 配置对象...
   }
 })
-
 ```
 
 ---
@@ -1105,10 +1072,7 @@ module.exports = [
   {
     input: 'src/index.ts',
     output: { file: './dist/index.d.ts', format: 'es' },
-    plugins: [
-      del({ targets: './dist/*' }),
-      dts(),
-    ],
+    plugins: [del({ targets: './dist/*' }), dts()],
   },
 
   // 分别输出 CommonJS 和 ES Module 两种格式的产物
@@ -1289,7 +1253,7 @@ module.exports = {
             options: {
               sourceMap: true, // 注意，这一行必须有
             },
-          }
+          },
         ],
       },
     ],
@@ -1311,21 +1275,25 @@ module.exports = {
         use: ['style-loader', 'css-loader', 'less-loader'],
 
         // 或者，提供配置项：
-        use: ['style-loader', 'css-loader', {
-          loader: 'less-loader',
-          options: {
-            additionalData: '@import "~@/styles/global.less";', // 主题、全局变量文件，注意结尾的分号
-            lessOptions: {
-              globalVars: {}, // 全局变量，追加到每个文件开头位置
-              modifyVars: {}, // 覆盖变量，追加到每个文件末尾位置
+        use: [
+          'style-loader',
+          'css-loader',
+          {
+            loader: 'less-loader',
+            options: {
+              additionalData: '@import "~@/styles/global.less";', // 主题、全局变量文件，注意结尾的分号
+              lessOptions: {
+                globalVars: {}, // 全局变量，追加到每个文件开头位置
+                modifyVars: {}, // 覆盖变量，追加到每个文件末尾位置
 
-              // 更多配置见：https://lesscss.org/usage/#less-options
+                // 更多配置见：https://lesscss.org/usage/#less-options
+              },
+
+              // 更多配置见：https://webpack.docschina.org/loaders/less-loader/#options
             },
-
-            // 更多配置见：https://webpack.docschina.org/loaders/less-loader/#options
           },
-        }]
-      }
+        ],
+      },
     ],
   },
 }
@@ -1341,10 +1309,8 @@ module.exports = {
 const AntdDayjsWebpackPlugin = require('antd-dayjs-webpack-plugin')
 
 module.exports = {
-  plugins: [
-    new AntdDayjsWebpackPlugin()
-  ],
-};
+  plugins: [new AntdDayjsWebpackPlugin()],
+}
 ```
 
 如果不想换 dayjs，也可以安装 `moment-locales-webpack-plugin` 插件，它可以减少 moment.js 的代码包体积，添加：
@@ -1355,10 +1321,10 @@ const MomentLocalesPlugin = require('moment-locales-webpack-plugin')
 module.exports = {
   plugins: [
     new MomentLocalesPlugin({
-      localesToKeep: ['zh-cn']
-    })
+      localesToKeep: ['zh-cn'],
+    }),
   ],
-};
+}
 ```
 
 ---
@@ -1373,7 +1339,7 @@ module.exports = {
     new BundleAnalyzerPlugin(),
     // 也可以传入一个对象作为配置项
   ],
-};
+}
 ```
 
 ---
@@ -1393,8 +1359,8 @@ module.exports = {
         },
       },
     },
-  }
-};
+  },
+}
 ```
 
 ---
@@ -1407,7 +1373,7 @@ module.exports = {
     // 举例：将自外部引入的变量 jQuery 当做新全局变量 $ 来使用
     jQuery: '$',
   },
-};
+}
 ```
 
 ---
@@ -1415,14 +1381,12 @@ module.exports = {
 有时候需要从项目目录中复制文件到输出的目录，此时需要安装 `copy-webpack-plugin`，添加配置：
 
 ```js
-const CopyPlugin = require("copy-webpack-plugin")
+const CopyPlugin = require('copy-webpack-plugin')
 
 module.exports = {
   plugins: [
     new CopyPlugin({
-      patterns: [
-        { from: "other", to: "public" },
-      ],
+      patterns: [{ from: 'other', to: 'public' }],
     }),
   ],
 }
@@ -1447,19 +1411,19 @@ module.exports = {
 
 ```js
 module.exports = {
-  webpack: function(config, env) {
+  webpack: function (config, env) {
     return config
   },
-  devServer: function(configFunction) {
-    return function(proxy, allowedHost) {
+  devServer: function (configFunction) {
+    return function (proxy, allowedHost) {
       const config = configFunction(proxy, allowedHost)
       return config
-    };
+    }
   },
-  paths: function(paths, env) {
+  paths: function (paths, env) {
     return paths
   },
-  jest: function(config) {
+  jest: function (config) {
     return config
   },
 }
@@ -1529,9 +1493,7 @@ module.exports = override()
 const { override, useBabelRc } = require('customize-cra')
 
 module.exports = {
-  webpack: override(
-    useBabelRc(),
-  ),
+  webpack: override(useBabelRc()),
 }
 ```
 
@@ -1545,9 +1507,7 @@ module.exports = {
 const { override, fixBabelImports } = require('customize-cra')
 
 module.exports = {
-  webpack: override(
-    fixBabelImports('import', { libraryName: 'antd', style: true }),
-  ),
+  webpack: override(fixBabelImports('import', { libraryName: 'antd', style: true })),
 }
 ```
 
@@ -1568,7 +1528,7 @@ module.exports = {
       libraryName: '@mui/icons-material',
       libraryDirectory: '',
       camel2DashComponentName: false,
-    }),
+    })
   ),
 }
 ```
@@ -1586,7 +1546,7 @@ module.exports = {
     addBabelPlugins(['@emotion']),
 
     // 已安装 lodash-babel-plugin
-    addBabelPlugin(['lodash']),
+    addBabelPlugin(['lodash'])
   ),
 }
 ```
@@ -1602,7 +1562,7 @@ module.exports = {
   webpack: override(
     addWebpackAlias({
       '@': 'src/',
-    }),
+    })
   ),
 }
 ```
@@ -1620,12 +1580,16 @@ module.exports = {
   webpack: override(
     addWebpackModuleRule({
       test: /\.s[ac]ss$/i,
-      use: ['style-loader', 'css-loader', {
+      use: [
+        'style-loader',
+        'css-loader',
+        {
           loader: 'sass-loader',
           options: {
             additionalData: '@import "~@/styles/global.scss";',
           },
-      }],
+        },
+      ],
     })
   ),
 }
@@ -1640,12 +1604,16 @@ module.exports = {
   webpack: override(
     addWebpackModuleRule({
       test: /\.less$/i,
-      use: ['style-loader', 'less-loader', {
+      use: [
+        'style-loader',
+        'less-loader',
+        {
           loader: 'less-loader',
           options: {
             additionalData: '@import "~@/styles/global.less";',
           },
-      }],
+        },
+      ],
     })
   ),
 }
@@ -1664,7 +1632,7 @@ module.exports = {
 >         globalVars: {},
 >         modifyVars: {},
 >       },
->     }),
+>     })
 >   ),
 > }
 > ```
@@ -1680,17 +1648,17 @@ module.exports = {
 ```js
 const { override, addWebpackPlugin } = require('customize-cra')
 const AntdDayjsWebpackPlugin = require('antd-dayjs-webpack-plugin')
-const CopyPlugin = require("copy-webpack-plugin")
+const CopyPlugin = require('copy-webpack-plugin')
 
 module.exports = {
   webpack: override(
     addWebpackPlugin(new AntdDayjsWebpackPlugin()),
 
-    addWebpackPlugin(new CopyPlugin({
-      patterns: [
-        { from: "other", to: "public" },
-      ],
-    })),
+    addWebpackPlugin(
+      new CopyPlugin({
+        patterns: [{ from: 'other', to: 'public' }],
+      })
+    )
   ),
 }
 ```
@@ -1704,7 +1672,7 @@ module.exports = {
   webpack: override(
     addBundleVisualizer({
       // 这里的配置会直接传给 webpack-bundle-analyzer 的构造函数
-    }),
+    })
   ),
 }
 ```
@@ -1743,7 +1711,7 @@ module.exports = {
   webpack: override(
     addWebpackExternals({
       jQuery: '$',
-    }),
+    })
   ),
 }
 ```
@@ -1755,7 +1723,7 @@ module.exports = {
 v4 版本开启配置文件的语法：
 
 ```css
-@config "../../tailwind.config.js";
+@config '../../tailwind.config.js';
 ```
 
 ---
@@ -1789,7 +1757,7 @@ module.exports = {
 **v4 版本** 写入以下内容：
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 ```
 
 或者，可以更精细地 “分层” 引入，这样可以使用自定义主题并调整优先级：
@@ -1797,9 +1765,9 @@ module.exports = {
 ```css
 @layer theme, base, components, utilities;
 
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/preflight.css" layer(base);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
 ```
 
 然后，在项目中导入这个 CSS 文件即可。
@@ -1811,7 +1779,7 @@ module.exports = {
 
 ```json
 {
-  "plugins": ["prettier-plugin-tailwindcss"],
+  "plugins": ["prettier-plugin-tailwindcss"]
 }
 ```
 
@@ -1835,8 +1803,8 @@ module.exports = {
 ```css
 @layer theme, base, components, utilities;
 
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 ```
 
 这里删掉了 `@import "tailwindcss/preflight.css" layer(base);` 这一行。
@@ -1887,9 +1855,7 @@ module.exports = {
   "scripts": {
     "preinstall": "npx only-allow pnpm"
   },
-  "workspaces": [
-    "./packages/*"
-  ]
+  "workspaces": ["./packages/*"]
 }
 ```
 

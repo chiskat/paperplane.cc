@@ -6,8 +6,8 @@ categories: [AI]
 ---
 
 import { DemoShell } from '@/components/helper/demo-shell'
-import { McpV1Config, McpServersAgent } from '../demos/build-agent-5/mcp-agent'
 import { CalcAgent } from '../demos/build-agent-5/calc-agent'
+import { McpServersAgent, McpV1Config } from '../demos/build-agent-5/mcp-agent'
 
 截至上篇，我们实现了 Agent 常见的 Agent Skills、搜索等功能。
 如果想进一步扩展 Agent 与外部的交互能力，那么有必要集成 MCP 能力。
@@ -123,7 +123,7 @@ server.registerTool(
     const _b = b >= 0 ? b : `(${b})`
 
     return { result, expression: `${_a} + ${_b} = ${result}` }
-  },
+  }
 )
 ```
 
@@ -151,7 +151,7 @@ server.registerTool(
     const _b = b >= 0 ? b : `(${b})`
 
     return { result, expression: `${_a} - ${_b} = ${result}` }
-  },
+  }
 )
 ```
 
@@ -179,7 +179,7 @@ server.registerTool(
     const _b = b >= 0 ? b : `(${b})`
 
     return { result, expression: `${_a} * ${_b} = ${result}` }
-  },
+  }
 )
 ```
 
@@ -204,7 +204,7 @@ server.registerTool(
     if (b === 0) {
       return {
         isError: true,
-        content: [{ type: 'text' as const, text: '除数不能为 0。' }]
+        content: [{ type: 'text' as const, text: '除数不能为 0。' }],
       }
     }
 
@@ -214,7 +214,7 @@ server.registerTool(
     const _b = b >= 0 ? b : `(${b})`
 
     return { result, expression: `${_a} / ${_b} = ${result}` }
-  },
+  }
 )
 ```
 
@@ -271,14 +271,14 @@ async function handleMcpRequest(request: Request) {
   const server = new McpServer(
     { name: 'mcp-calc-http-v1', version: '1.0.0' },
     // 参考上文，此处省略
-    { instructions: '...' },
+    { instructions: '...' }
   )
 
   // 注册 “加减乘除” 四个工具，参数参考上文，此处省略
-  server.registerTool('add',      description, inputSchema, outputSchema)
+  server.registerTool('add', description, inputSchema, outputSchema)
   server.registerTool('subtract', description, inputSchema, outputSchema)
   server.registerTool('multiply', description, inputSchema, outputSchema)
-  server.registerTool('divide',   description, inputSchema, outputSchema)
+  server.registerTool('divide', description, inputSchema, outputSchema)
 
   const transport = new WebStandardStreamableHTTPServerTransport({
     enableJsonResponse: true,
@@ -379,7 +379,7 @@ const handler = createMcpHandler(() => {
       const _b = b >= 0 ? b : `(${b})`
 
       return { result, expression: `${_a} + ${_b} = ${result}` }
-    },
+    }
   )
 
   server.registerTool(
@@ -402,7 +402,7 @@ const handler = createMcpHandler(() => {
       const _b = b >= 0 ? b : `(${b})`
 
       return { result, expression: `${_a} - ${_b} = ${result}` }
-    },
+    }
   )
 
   server.registerTool(
@@ -425,7 +425,7 @@ const handler = createMcpHandler(() => {
       const _b = b >= 0 ? b : `(${b})`
 
       return { result, expression: `${_a} * ${_b} = ${result}` }
-    },
+    }
   )
 
   server.registerTool(
@@ -445,7 +445,7 @@ const handler = createMcpHandler(() => {
       if (b === 0) {
         return {
           isError: true,
-          content: [{ type: 'text' as const, text: '除数不能为 0。' }]
+          content: [{ type: 'text' as const, text: '除数不能为 0。' }],
         }
       }
 
@@ -455,7 +455,7 @@ const handler = createMcpHandler(() => {
       const _b = b >= 0 ? b : `(${b})`
 
       return { result, expression: `${_a} / ${_b} = ${result}` }
-    },
+    }
   )
 
   return server
@@ -534,7 +534,7 @@ const handler = createMcpHandler(
         const _b = b >= 0 ? b : `(${b})`
 
         return { result, expression: `${_a} + ${_b} = ${result}` }
-      },
+      }
     )
 
     server.registerTool(
@@ -557,7 +557,7 @@ const handler = createMcpHandler(
         const _b = b >= 0 ? b : `(${b})`
 
         return { result, expression: `${_a} - ${_b} = ${result}` }
-      },
+      }
     )
 
     server.registerTool(
@@ -580,7 +580,7 @@ const handler = createMcpHandler(
         const _b = b >= 0 ? b : `(${b})`
 
         return { result, expression: `${_a} * ${_b} = ${result}` }
-      },
+      }
     )
 
     server.registerTool(
@@ -600,7 +600,7 @@ const handler = createMcpHandler(
         if (b === 0) {
           return {
             isError: true,
-            content: [{ type: 'text' as const, text: '除数不能为 0。' }]
+            content: [{ type: 'text' as const, text: '除数不能为 0。' }],
           }
         }
 
@@ -610,7 +610,7 @@ const handler = createMcpHandler(
         const _b = b >= 0 ? b : `(${b})`
 
         return { result, expression: `${_a} / ${_b} = ${result}` }
-      },
+      }
     )
   },
   {
@@ -856,10 +856,7 @@ export async function POST(request: Request) {
             }
           },
           "$schema": "http://json-schema.org/draft-07/schema#",
-          "required": [
-            "a",
-            "b"
-          ],
+          "required": ["a", "b"],
           "additionalProperties": false
         }
       }
@@ -882,10 +879,7 @@ export async function POST(request: Request) {
             }
           },
           "$schema": "http://json-schema.org/draft-07/schema#",
-          "required": [
-            "a",
-            "b"
-          ],
+          "required": ["a", "b"],
           "additionalProperties": false
         }
       }
@@ -908,10 +902,7 @@ export async function POST(request: Request) {
             }
           },
           "$schema": "http://json-schema.org/draft-07/schema#",
-          "required": [
-            "a",
-            "b"
-          ],
+          "required": ["a", "b"],
           "additionalProperties": false
         }
       }
@@ -934,10 +925,7 @@ export async function POST(request: Request) {
             }
           },
           "$schema": "http://json-schema.org/draft-07/schema#",
-          "required": [
-            "a",
-            "b"
-          ],
+          "required": ["a", "b"],
           "additionalProperties": false
         }
       }
@@ -1102,7 +1090,7 @@ export async function POST(request: Request) {
 代码大致如下：
 
 ```tsx
-import { isToolUIPart, getToolName } from 'ai'
+import { getToolName, isToolUIPart } from 'ai'
 
 if (isToolUIPart(part) && getToolName(part).startsWith('mcp__')) {
   return <ToolCallMcp part={part} />

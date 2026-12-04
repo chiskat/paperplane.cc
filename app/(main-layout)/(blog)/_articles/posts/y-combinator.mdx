@@ -45,6 +45,7 @@ factorial(5)
 
 ::: code-group
 
+{/* prettier-ignore */}
 ```ts [函数组合实现递归]
 import * as R from 'ramda'
 
@@ -54,7 +55,7 @@ function factorial(n) {
     R.pipe(        // 组合
       R.juxt([     // 将 n “分身”为 [n, factorial(n - 1)]
         R.identity,
-        R.pipe(R.dec, factorial)
+        R.pipe(R.dec, factorial),
       ]),           // 下面计算 n * factorial(n - 1)
       R.apply(R.multiply)
     )
@@ -123,12 +124,13 @@ const factorial = R.when(
 
 既然在当前函数中，没有标识符能用来表示当前函数自身，**我们可以将当前函数放在另一个函数里，用这个新函数的一个参数作为标识符，来代指当前函数**：
 
+{/* prettier-ignore */}
 ```ts
 // 原版本，代码中必须使用自身的变量名
-const factorial1 =      n => n <= 1 ? n : n * factorial1(n - 1)
+const factorial1 =      n => (n <= 1 ? n : n * factorial1(n - 1))
 
 // 新写法，最左边加一个 f =>， 然后把函数中所有 factorial1 替换为 f
-const factorial2 = f => n => n <= 1 ? n : n * f(n - 1)
+const factorial2 = f => n => (n <= 1 ? n : n * f(n - 1))
 ```
 
 此时，`factorial2` 是 `factorial1` 的高阶实现，它接受一个函数输入，返回一个新的已实现的递归函数，所以执行它时，需要先把自身传给自身，也就是 `factorial2(factorial2)`：
@@ -146,7 +148,7 @@ factorial2(factorial2)(5)
 
 ```ts
 // 这才是正确的：
-const factorial3 = f => n => n <= 1 ? n : n * f(f)(n - 1)
+const factorial3 = f => n => (n <= 1 ? n : n * f(f)(n - 1))
 ```
 
 此时这个函数就可以正确得出结果了：
@@ -164,10 +166,12 @@ factorial3(factorial3)(5)
 **方法 1：**
 既然这个函数需要先传入自身，我们可以直接在定义函数时把代码复制一遍，提前把这个步骤做了：
 
+{/* prettier-ignore */}
 ```ts
-const factorial4 =
+const factorial4 = (
   (f => n => n <= 1 ? n : n * f(f)(n - 1))
   (f => n => n <= 1 ? n : n * f(f)(n - 1))
+)
 ```
 
 这样，这个函数就可以直接调用，而不需要任何额外处理了：
@@ -185,6 +189,7 @@ factorial4(5)
 
 我们复制 `factorial3` 函数的实现，并传给上面的 `g => g(g)` 当参数来执行，组合形成新函数，并测试：
 
+{/* prettier-ignore */}
 ```ts
 const factorial5 =
   (g => g(g))
@@ -216,6 +221,7 @@ factorial5(5)
 
 然后这个表达式就是你的递归函数的函数式实现，直接传入你想要的数据输入即可。
 
+{/* prettier-ignore */}
 ```ts
 const done = (g => g(g))(f => (n => n <= 1 ? n : n * f(f)(n - 1)))
 
@@ -232,6 +238,7 @@ done(5)
 
 ::: code-group
 
+{/* prettier-ignore */}
 ```ts [实现递归]
 const fibonacci =
   n => (n <= 1 ? n : fibonacci(n - 1) + fibonacci(n - 2))
@@ -252,14 +259,17 @@ fibonacci(9) // 输出结果：34
 
 函数式实现 1：
 
+{/* prettier-ignore */}
 ```ts
-const fibonacci =
+const fibonacci = (
   (f => n => (n <= 1 ? n : f(f)(n - 1) + f(f)(n - 2)))
   (f => n => (n <= 1 ? n : f(f)(n - 1) + f(f)(n - 2)))
+)
 ```
 
 函数式实现 2：
 
+{/* prettier-ignore */}
 ```ts
 const fibonacci =
   (g => g(g))
@@ -278,7 +288,7 @@ const fibonacci =
 我们可以寻找这个阶乘递归函数的不动点：
 
 ```ts
-const factorial = n => n <= 1 ? n : n * factorial(n - 1)
+const factorial = n => (n <= 1 ? n : n * factorial(n - 1))
 ```
 
 可以发现，在 `n <= 1` 时，它返回值就是输入值（但我们肯定不会输入小于 `1` 的值），也就是说 `n` 为 `1` 就是它的不动点，此时不会再继续递归了，函数计算停止。
@@ -332,6 +342,7 @@ const Y3 = f => f(f)
 
 我们用步骤 ③ 执行前的表达式来测试这个 `Y3`：
 
+{/* prettier-ignore */}
 ```ts
 Y3(f => (n => n <= 1 ? n : n * f(f)(n - 1)))(5)
 // 输出结果：120
@@ -363,6 +374,7 @@ const Y2 = f => a => f(b => a(a)(b))
 
 我们用步骤 ② 执行前的表达式来测试这个 `Y2`：
 
+{/* prettier-ignore */}
 ```ts
 Y3(Y2(f => (n => n <= 1 ? n : n * f(n - 1))))(5)
 // 输出结果：120
@@ -381,6 +393,7 @@ const Y = f => (x => x(x))(a => f(b => a(a)(b)))
 
 我们再用步骤 ② 执行前的表达式来测试（步骤 ① 必须由使用者来做）：
 
+{/* prettier-ignore */}
 ```ts
 Y(f => (n => n <= 1 ? n : n * f(n - 1)))(5)
 // 输出结果：120
@@ -391,6 +404,7 @@ Y(f => (n => n <= 1 ? n : n * f(n - 1)))(5)
 
 美化一下 `Y` 组合子的函数代码：
 
+{/* prettier-ignore */}
 ```ts
 const Y =
   f =>
@@ -400,6 +414,7 @@ const Y =
 
 将 `(t => t(t))` 展开，它也等价于：
 
+{/* prettier-ignore */}
 ```ts
 const Y =
   f =>
@@ -411,6 +426,7 @@ const Y =
 
 我们也终于可以给出阶乘递归函数的纯函数式表达式：
 
+{/* prettier-ignore */}
 ```ts
 const factorial = Y(f =>
   R.when(
@@ -431,29 +447,37 @@ const factorial = Y(f =>
 优化前：
 
 ```ts
-const factorial = n => n <= 1 ? n : n * factorial(n - 1)
+const factorial = n => (n <= 1 ? n : n * factorial(n - 1))
 ```
 
 优化后，尾递归版本需要接收两个参数：
 
 ```ts
-const factorial = (n, total = 1) => n <= 1 ? total : factorial(n - 1, n * total)
+const factorial = (n, total = 1) => (n <= 1 ? total : factorial(n - 1, n * total))
 ```
 
 改写为高阶形式，准备使用 `Y` 函数：
 
 ```ts
-const factorial = f => (n, total = 1) => n <= 1 ? total : f(n - 1, n * total)
+const factorial =
+  f =>
+  (n, total = 1) =>
+    n <= 1 ? total : f(n - 1, n * total)
 ```
 
 使用 `Y` 函数：
 
 ```ts
-const factorial = Y(f => (n, total = 1) => n <= 1 ? total : f(n - 1, n * total))
+const factorial = Y(
+  f =>
+    (n, total = 1) =>
+      n <= 1 ? total : f(n - 1, n * total)
+)
 ```
 
 测试：
 
+{/* prettier-ignore */}
 ```ts
 factorial(5, 1) // 结果：1，不正确
 factorial(5)    // 结果：1，不正确
@@ -469,31 +493,31 @@ factorial(5)    // 结果：1，不正确
 初始版本：
 
 ```ts
-const factorial = (n, total = 1) => n <= 1 ? total : factorial(n - 1, n * total)
+const factorial = (n, total = 1) => (n <= 1 ? total : factorial(n - 1, n * total))
 ```
 
 我们手动为它柯里化，改写为依次接收两个参数的形式：
 
 ```ts
-const factorial = n => total => n <= 1 ? total : factorial(n - 1, n * total)
+const factorial = n => total => (n <= 1 ? total : factorial(n - 1, n * total))
 ```
 
 这时候，函数体中的 `factorial()` 也应该改写：
 
 ```ts
-const factorial = n => total => n <= 1 ? total : factorial(n - 1)(n * total)
+const factorial = n => total => (n <= 1 ? total : factorial(n - 1)(n * total))
 ```
 
 消除自身变量名引用：
 
 ```ts
-const factorial = f => n => total => n <= 1 ? total : f(n - 1)(n * total)
+const factorial = f => n => total => (n <= 1 ? total : f(n - 1)(n * total))
 ```
 
 使用 `Y` 函数：
 
 ```ts
-const factorial = Y(f => n => total => n <= 1 ? total : f(n - 1)(n * total))
+const factorial = Y(f => n => total => (n <= 1 ? total : f(n - 1)(n * total)))
 ```
 
 测试，此时需要以下面这种方式连续传两个参数：
@@ -519,7 +543,7 @@ factorial(5)(1)
 ```ts
 import * as RA from 'ramda-adjunct'
 
-const factorial = RA.Y(f => n => n <= 1 ? n : n * f(n - 1))
+const factorial = RA.Y(f => n => (n <= 1 ? n : n * f(n - 1)))
 factorial(5)
 // 输出：120
 ```
@@ -555,7 +579,8 @@ function mapTree<TData = any, TResult = any>(
     return R.map(
       R.pipe(
         R.when(R.complement(R.isEmpty), R.modify('children', handleSubtree)),
-        R.modify('data', handleFn))
+        R.modify('data', handleFn)
+      )
     )(subtree)
   }
 
@@ -577,10 +602,12 @@ const mapTree = <TData = any, TResult = any>(
 ): ITreeNode<TResult>[] =>
   RA.Y((next: any) =>
     R.map(
-      R.pipe(R.when(R.complement(R.isEmpty), R.modify('children', next)),
-      R.modify('data', handleFn)
+      R.pipe(
+        R.when(R.complement(R.isEmpty), R.modify('children', next)),
+        R.modify('data', handleFn)
+      )
     )
-  ))(tree)
+  )(tree)
 ```
 
 测试代码：

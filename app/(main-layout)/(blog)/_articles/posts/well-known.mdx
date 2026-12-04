@@ -268,6 +268,7 @@ https://git.paperplane.cc/.well-known/openid-configuration
 
 ::: code-group
 
+{/* prettier-ignore */}
 ```json {3,4,6,18-23} [Gitea]
 {
   "issuer": "https://git.paperplane.cc",
@@ -320,6 +321,7 @@ https://git.paperplane.cc/.well-known/openid-configuration
 }
 ```
 
+{/* prettier-ignore */}
 ```json [Google]
 {
  "issuer": "https://accounts.google.com",
@@ -439,7 +441,7 @@ export const auth = betterAuth({
         },
       ],
     }),
-  ]
+  ],
 })
 ```
 
@@ -460,7 +462,7 @@ export const auth = betterAuth({
         },
       ],
     }),
-  ]
+  ],
 })
 ```
 
@@ -484,10 +486,11 @@ npm add @better-auth/oauth-provider
 创建文件 `/app/.well-known/openid-configuration/route.ts`，填写：
 
 ```typescript
-import { oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
-import { auth } from "@/lib/auth"; // 此处目录取决于项目
+import { oauthProviderOpenIdConfigMetadata } from '@better-auth/oauth-provider'
 
-export const GET = oauthProviderOpenIdConfigMetadata(auth);
+import { auth } from '@/lib/auth' // 此处目录取决于项目
+
+export const GET = oauthProviderOpenIdConfigMetadata(auth)
 ```
 
 可以看到，`better-auth` 插件已经提供了 OIDC Discovery 的实现，直接作为 HTTP 结果返回即可。
@@ -836,7 +839,7 @@ Next.js 允许开发者在 `robots.ts` 中直接返回一个对象，由 Next.js
 你可能会有疑问，网页的图标是通过 `<link>` 标签来指定的，就像这样：
 
 ```html
-<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/x-icon" href="favicon.ico" />
 ```
 
 首先，很多网站都会通过这个 `<link>` 来指定图标的文件，此外，`.ico` 格式并不常用，很多网站使用 `.png` 甚至 `.svg` 格式的高清大图来作为图标。
@@ -849,7 +852,7 @@ Next.js 允许开发者在 `robots.ts` 中直接返回一个对象，由 Next.js
 > 如果网站不打算提供 `favicon.ico`，建议这样写 HTML：
 >
 > ```html
-> <link rel="icon" href="data:,">
+> <link rel="icon" href="data:," />
 > ```
 >
 > 浏览器读取后，就不会发送请求了，也可以避免 Nginx 里面一堆 404 的记录。
@@ -866,7 +869,7 @@ Next.js 允许开发者在 `robots.ts` 中直接返回一个对象，由 Next.js
 对于 Vite 或 CRA 项目，可以将 `favicon.ico` 放在 `/public` 目录中，确保 `index.html` 中有以下内容：
 
 ```html
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 ```
 
 因为 `favicon.ico` 的文件名是被定死的，所以文件名中不能添加 hash。
@@ -884,7 +887,12 @@ Next.js 会自动读取 `app` 目录下的图标文件，尤其是 `app` 目录�
 Next.js 的处理方式是在 URL 的查询参数中添加 hash：
 
 ```html
-<link rel="icon" href="/favicon.ico?favicon.0d397iwfl48hr.ico" sizes="117x117" type="image/x-icon"/>
+<link
+  rel="icon"
+  href="/favicon.ico?favicon.0d397iwfl48hr.ico"
+  sizes="117x117"
+  type="image/x-icon"
+/>
 ```
 
 甚至，即使配置了 `assetPrefix` 将资源放在外部 CDN 了，Next.js 仍会保持 `favicon.ico` 放在网站自身路径下；
@@ -910,7 +918,7 @@ Next.js 的处理方式是在 URL 的查询参数中添加 hash：
 它和 `favicon.ico` 很像，开发者可在 HTML 中通过 `<link>` 指定路径：
 
 ```html
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 ```
 
 如果没有指定此项，那么浏览器就会按照 `/apple-touch-icon.png` 这个路由约定读取图标文件。

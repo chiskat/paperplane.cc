@@ -6,8 +6,8 @@ categories: [AI]
 ---
 
 import { DemoShell } from '@/components/helper/demo-shell'
-import { ServerToolUse } from '../demos/build-agent-2/server-tool-use'
 import { ClientToolUse } from '../demos/build-agent-2/client-tool-use'
+import { ServerToolUse } from '../demos/build-agent-2/server-tool-use'
 
 截至上篇，我们实现了类似于 2023 年 ChatGPT 那样的 AI 对话系统。
 本文介绍 Agent 最重要的功能——工具调用能力。
@@ -61,8 +61,12 @@ const get_current_time_by_time_zone = tool({
 
   // 如果工具支持参数，此处定义参数的格式
   inputSchema: z.object({
-    timeZone: z.int().min(-12).max(14)
-      .optional().default(8)
+    timeZone: z
+      .int()
+      .min(-12)
+      .max(14)
+      .optional()
+      .default(8)
       .describe('UTC 时区偏移小时数，仅支持数字，例如 8、-8、0；不提供时默认为 8。'),
   }),
 
@@ -334,7 +338,7 @@ const { error, messages, sendMessage, status, stop } = useChat<UIMessage>({
 更新后的组件如下：
 
 <DemoShell rerender>
-  <ServerToolUse autoResend/>
+  <ServerToolUse autoResend />
 </DemoShell>
 
 点击按钮发送消息，可以看出，工具调用后 AI 会继续回答问题，我们似乎解决了问题。
@@ -371,7 +375,7 @@ export async function POST(request: Request) {
 更新后端代码并接入，新组件如下：
 
 <DemoShell rerender>
-  <ServerToolUse multipleSteps/>
+  <ServerToolUse multipleSteps />
 </DemoShell>
 
 新的组件同样可以正常在工具调用后输出最终回答。
@@ -511,9 +515,7 @@ export function ToolaskUserQuestion({
 
           <button
             disabled={!customTextValue}
-            onClick={() =>
-              onSubmit(part.toolCallId, { answer: customTextValue, source: 'custom' })
-            }
+            onClick={() => onSubmit(part.toolCallId, { answer: customTextValue, source: 'custom' })}
             type="button"
           >
             提交补充
@@ -755,7 +757,6 @@ export default function ClientToolUse() {
     </div>
   )
 }
-
 ```
 
 ```tsx [完整版]
@@ -875,7 +876,6 @@ export default function ClientToolUse() {
     </div>
   )
 }
-
 ```
 
 :::

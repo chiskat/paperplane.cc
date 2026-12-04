@@ -369,7 +369,7 @@ import lib2 from 'my-package/sub-path'
 {
   "exports": {
     "./internal/*": null,
-    "./*": "./*",
+    "./*": "./*"
   }
 }
 ```
@@ -516,8 +516,8 @@ import lib2 from 'my-package/sub-path'
 > 有一种做法是这样：如果打包工具支持配置 `externals` 也就是 “外部依赖”（例如 `rollup` 就支持），那么可以将 `peerDependencies` 的依赖作为外部依赖。
 
 <br />
-**`peerDependenciesMeta` 字段：**
-它是对 `peerDependencies` 的补充说明，一定要配合 `peerDependencies` 来使用，它的格式是这样：
+**`peerDependenciesMeta` 字段：** 它是对 `peerDependencies` 的补充说明，一定要配合
+`peerDependencies` 来使用，它的格式是这样：
 
 ```json
 {
@@ -661,12 +661,7 @@ npm 运行脚本时，可能在运行之前/之后触发对应的脚本，具体
 
 ```json
 {
-  "files": [
-    "dist/",
-    "es/",
-    "lib/",
-    "index.d.ts"
-  ]
+  "files": ["dist/", "es/", "lib/", "index.d.ts"]
 }
 ```
 
@@ -747,17 +742,19 @@ npm 运行脚本时，可能在运行之前/之后触发对应的脚本，具体
 npm 现在原生支持 monorepo，它提供了一个 `workspaces` 字段用于定义 monorepo 的 “工作区”。查看 [官方文档](https://docs.npmjs.com/cli/v9/using-npm/workspaces)。
 这个字段的格式如下：
 
+{/* prettier-ignore */}
 ```json
 {
   "workspaces": [
     "./packages/my-package-a",
-    "./packages/my-package-b",
+    "./packages/my-package-b"
   ]
 }
 ```
 
 也可以支持 glob 通配符：
 
+{/* prettier-ignore */}
 ```json
 {
   "workspaces": [
@@ -778,15 +775,8 @@ npm 现在原生支持 monorepo，它提供了一个 `workspaces` 字段用于�
     "node": ">=0.10.3 <15",
     "npm": "~1.0.20"
   },
-  "os": [
-    "darwin",
-    "linux",
-    "!win32"
-  ],
-  "cpu": [
-    "x64",
-    "!ia32"
-  ]
+  "os": ["darwin", "linux", "!win32"],
+  "cpu": ["x64", "!ia32"]
 }
 ```
 

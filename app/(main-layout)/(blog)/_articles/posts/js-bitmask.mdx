@@ -25,6 +25,7 @@ button.addEventListener('click', eventHandler, {
 
 注册事件监听时有三个可选项，现在都是使用这种键值对方式来开关选项的，语义很明确，如果涉及到条件判断等逻辑也很容易组织代码。如果使用 Bitmask 的方式来传参，可能会变成这个样子：
 
+{/* prettier-ignore */}
 ```js
 // 注意，下面这段代码是虚构的，用于模拟 Bitmask 的传参方式
 
@@ -55,6 +56,7 @@ button.addEventListener(
 
 目前 WebAPI 中还是存在一些使用 Bitmask 的 API 的，例如 [document.createNodeIterator(...)](https://developer.mozilla.org/en-US/docs/Web/API/Document/createNodeIterator)：
 
+{/* prettier-ignore */}
 ```js
 // 下面是 DOM 中预定义好的参数，此处只是列举一下
 const NodeFilter = {
@@ -104,6 +106,7 @@ div.addEventListener('mousedown', e => {
 
 Node.js 中同样有 API 应用到了 Bitmask。举例：
 
+{/* prettier-ignore */}
 ```js
 const fs = require('fs')
 
@@ -122,6 +125,7 @@ fs.access('package.json', fs.constants.R_OK | fs.constants.W_OK, err => { })
 
 如果想自行设计一个 Bitmask 参数的 API，可以使用以下方式来接收参数：
 
+{/* prettier-ignore */}
 ```js
 // 这里的参数 bitmask 是一个 Bitmask 方式传入的参数
 // 假设 Bitmask 有三个选项，因此有三位

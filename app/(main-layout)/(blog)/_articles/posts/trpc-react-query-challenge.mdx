@@ -7,10 +7,10 @@ categories: [JS]
 
 import { DemoShell } from '@/components/helper/demo-shell'
 import { TodoCard } from '../demos/trpc-react-query-challenge/todo-card'
-import { TodoCardEffectTimes } from '../demos/trpc-react-query-challenge/todo-card-effect-times'
-import { TodoCardDeep } from '../demos/trpc-react-query-challenge/todo-card-deep'
 import { TodoCardDate } from '../demos/trpc-react-query-challenge/todo-card-date'
 import { TodoCardDateUpdated } from '../demos/trpc-react-query-challenge/todo-card-date-updated'
+import { TodoCardDeep } from '../demos/trpc-react-query-challenge/todo-card-deep'
+import { TodoCardEffectTimes } from '../demos/trpc-react-query-challenge/todo-card-effect-times'
 
 如果使用 TypeScript 技术栈开发 Web 项目，较为先进的选择是 [tRPC](https://trpc.io/) + [Prisma](https://www.prisma.io/) + [@tanstack/react-query](https://tanstack.com/query) + [Zod](https://zod.dev/)，这一套工具可以在全链路 TypeScript 的情况下实现从数据库到 API 再到前端渲染的完整开发。
 
@@ -36,8 +36,9 @@ tRPC 官方给出的推荐配置代码是这样的：
 
 ::: code-group
 
-```typescript {3,7} [服务端]
+```typescript {4,8} [服务端]
 import 'server-only'
+
 import { initTRPC } from '@trpc/server'
 import superjson from 'superjson'
 
@@ -286,7 +287,9 @@ export function TodoCard({ id }: { id: string }) {
 
   return (
     <div>
-      <div>代办事项：{data.title} (版本 {todoUpdates})</div>
+      <div>
+        代办事项：{data.title} (版本 {todoUpdates})
+      </div>
       <div>完成：{data.done ? '是' : '否'}</div>
       <div>版本：{todoUpdates}</div>
 
@@ -561,13 +564,8 @@ export function makeQueryClient() {
 export default function ClientProvider(props: PropsWithChildren) {
   const [queryClient] = useState(() => makeQueryClient())
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      {props.children}
-    </QueryClientProvider>
-  )
+  return <QueryClientProvider client={queryClient}>{props.children}</QueryClientProvider>
 }
-
 ```
 
 这样以来，整个项目都能享受到统一配置。

@@ -62,8 +62,13 @@ body {
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
-      html { font-size: calc(100vw / 750); }
-      body { font-size: initial; margin: 0; }
+      html {
+        font-size: calc(100vw / 750);
+      }
+      body {
+        font-size: initial;
+        margin: 0;
+      }
     </style>
   </head>
   <body>
@@ -452,7 +457,7 @@ div {
 还有一点，网站必须放置了这个标签，才能使用 `env()`：
 
 ```html
-<meta name="viewport" content="width=device-width, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, viewport-fit=cover" />
 ```
 
 关键点在于 `viewport-fit=cover`，必须设置了这个值；
@@ -670,8 +675,8 @@ async function getLocation() {
       },
       {
         enableHighAccuracy: false, // 是否获取精确位置
-        timeout: 3000,             // 超时时间
-        maximumAge: 3600 * 1000,   // 更新位置间隔
+        timeout: 3000, // 超时时间
+        maximumAge: 3600 * 1000, // 更新位置间隔
       }
     )
   })
@@ -756,9 +761,9 @@ navigator.connection.addEventListener('change', () => {
 
 ```js
 navigator.getBattery().then(battery => {
-  console.log(`剩余电量：${battery.level * 100}%`);
-  console.log('正在充电：', battery.charging);
-});
+  console.log(`剩余电量：${battery.level * 100}%`)
+  console.log('正在充电：', battery.charging)
+})
 ```
 
 举例 5：适配可折叠屏幕手机，可跳转阅读 51CTO 上面的 [这篇文章](https://www.51cto.com/article/787551.html)，文中提到了两个新 API 目前没有 MDN 文档；
@@ -903,15 +908,10 @@ wx.scanCode().then(res => {
 例如，我们可以使用 `antd-mobile` 的 [“虚拟输入框”](https://mobile.ant.design/zh/components/virtual-input) 配合 [“数字键盘”](https://mobile.ant.design/zh/components/number-keyboard)，这样可以自定义一个带有 `X` 键的键盘：
 
 ```tsx
-import { VirtualInput, NumberKeyboard } from "antd-mobile"
+import { NumberKeyboard, VirtualInput } from 'antd-mobile'
 
 function IDCardInput() {
-  return (
-    <VirtualInput
-      placeholder="输入身份证号码"
-      keyboard={<NumberKeyboard customKey="X" />}
-    />
-  )
+  return <VirtualInput placeholder="输入身份证号码" keyboard={<NumberKeyboard customKey="X" />} />
 }
 ```
 
@@ -950,11 +950,11 @@ function IDCardInput() {
 
 ```js
 function fixIOSVh() {
-    document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`)
+  document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`)
 }
 
 fixIOSVh()
-window.addEventListener('resize', fixIOSVh);
+window.addEventListener('resize', fixIOSVh)
 ```
 
 如果你担心 JS 代码加载慢或加载失败，可准备 CSS 作为回退：

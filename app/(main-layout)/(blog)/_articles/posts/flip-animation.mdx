@@ -1241,21 +1241,21 @@ Vue 内置组件 [`<TransitionGroup>`](https://cn.vuejs.org/guide/built-ins/tran
 </template>
 
 <script setup>
-  import { reactive } from 'vue'
+import { reactive } from 'vue'
 
-  const list = reactive([1, 2, 3, 4, 5])
-  const shuffle = () => void list.sort(() => Math.random() - 0.5)
+const list = reactive([1, 2, 3, 4, 5])
+const shuffle = () => void list.sort(() => Math.random() - 0.5)
 </script>
 
 <style scoped>
-  .box {
-    width: 60px;
-    height: 60px;
-    background-color: skyblue;
-    color: white;
-    font-size: 30px;
-    margin: 10px;
-  }
+.box {
+  width: 60px;
+  height: 60px;
+  background-color: skyblue;
+  color: white;
+  font-size: 30px;
+  margin: 10px;
+}
 </style>
 ```
 

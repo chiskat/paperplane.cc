@@ -27,8 +27,8 @@ categories: [DOC]
 
 ```html
 <head>
-  <link rel="preload" as="script" href="需要预加载的JS文件">
-  <link rel="prefetch" as="script" href="需要预获取的JS文件">
+  <link rel="preload" as="script" href="需要预加载的JS文件" />
+  <link rel="prefetch" as="script" href="需要预获取的JS文件" />
 </head>
 ```
 
@@ -103,7 +103,7 @@ const AboutPage = loadable(() => import(/* webpackPrefetch: true */ '@/pages/abo
 
 ```html
 <head>
-  <link rel="prefetch" as="script" href="页面B的文件.js">
+  <link rel="prefetch" as="script" href="页面B的文件.js" />
 </head>
 ```
 
@@ -117,7 +117,7 @@ const AboutPage = loadable(() => import(/* webpackPrefetch: true */ '@/pages/abo
 
 ```html
 <head>
-  <link rel="preload" as="script" href="页面B的文件.js">
+  <link rel="preload" as="script" href="页面B的文件.js" />
 </head>
 ```
 
@@ -165,7 +165,7 @@ dns-prefetch 我们称为 “DNS 预解析”，**它只适用于存在 CDN 且 
 
 ```html
 <head>
-  <link rel="dns-prefetch" href="域名">
+  <link rel="dns-prefetch" href="域名" />
 </head>
 ```
 
@@ -179,6 +179,7 @@ dns-prefetch 我们称为 “DNS 预解析”，**它只适用于存在 CDN 且 
 
 使用 [`html-webpack-tags-plugin`](https://www.npmjs.com/package/html-webpack-tags-plugin) 插件：
 
+{/* prettier-ignore */}
 ```javascript {5,7}
 const HtmlWebpackTagsPlugin = require('html-webpack-tags-plugin')
 
@@ -208,6 +209,7 @@ preconnect 我们称为 “预连接”，它同样适用于某些资源和主�
 
 预连接也是推荐直接放在 HTML 的，方法和 DNS 预解析类似：
 
+{/* prettier-ignore */}
 ```javascript {5,7}
 const HtmlWebpackTagsPlugin = require('html-webpack-tags-plugin')
 

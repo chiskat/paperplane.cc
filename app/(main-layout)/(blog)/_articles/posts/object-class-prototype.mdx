@@ -132,7 +132,7 @@ ES6 的类必须使用 `new` 构建对象，这会调用它的构造器 `constru
 ```js
 function Person() {}
 
-Person.prototype.constructor = function(_name, _age) {
+Person.prototype.constructor = function (_name, _age) {
   this.name = _name
   this.age = _age
 }
@@ -198,17 +198,20 @@ a1.constructor === A.prototype.constructor
 
 例如，以下表达式结果均为 `true`：
 
+{/* prettier-ignore */}
 ```js
 class A {}
 let a = new A()
 
 // 对象的来源是它的构造器
 a.__proto__ === A.prototype
+
 // 字面量对象，由系统自动调用 Object.create 创建
 ({}).__proto__ === Object.prototype
 
 // 函数的来源
 (function () {}).__proto__ === Function.prototype
+
 // 类本质上也是一个函数
 A.__proto__ === Function.prototype
 
@@ -328,6 +331,7 @@ ES6 的 `extends` 关键字只接受一个具备 `.prototype` 属性的对象（
 
 也有一些特殊的对象和方法，他们可能没有原型，例如：
 
+{/* prettier-ignore */}
 ```js
 // obj 是真正的空对象，没有任何属性且不继承任何属性，包括 .__proto__
 const obj = Object.create(null)
@@ -388,7 +392,7 @@ class MyArray extends Array {
 可以这样使用这个原生对象：
 
 ```js
-const myArray= new MyArray()
+const myArray = new MyArray()
 
 // 调用 Array 类的方法，放入数组成员
 myArray.push(100)

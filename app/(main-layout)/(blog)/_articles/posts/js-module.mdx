@@ -87,7 +87,7 @@ const _omit = require('lodash/omit')
 例如有以下代码：
 
 ```js
-const mod = require("pkg")
+const mod = require('pkg')
 ```
 
 在执行到这里时，Node.js 会按照以下顺序来尝试加载：
@@ -216,7 +216,7 @@ Node.js 的模块分为两类，内置模块和文件模块：内置模块是由
 当加载 .js 后缀的模块时，Node.js 会读取该文件，并将其内容放置于一个封闭的匿名函数中，形如：
 
 ```js
-(function (exports, require, module, __filename, __dirname) {
+;(function (exports, require, module, __filename, __dirname) {
   /* 加载的模块的代码在这里执行 */
 })
 ```
@@ -292,9 +292,9 @@ AMD 加载的模块必须符合其规范，即使用 `define()` 定义依赖项�
 requirejs.config({
   shim: {
     jQuery: {
-      exports: '$'
-    }
-  }
+      exports: '$',
+    },
+  },
 })
 ```
 
@@ -307,9 +307,9 @@ requirejs.config({
 requirejs.config({
   shim: {
     'jQuery.datatable': {
-      deps: ['jQuery']
-    }
-  }
+      deps: ['jQuery'],
+    },
+  },
 })
 ```
 
@@ -326,10 +326,10 @@ requirejs.config({
 ```js
 requirejs.config({
   paths: {
-    'jQ': ['https://example.com/js/jquery-3.2.1.min', 'js/jquery-3.2.1.min'],
-    'V': ['js/vue.min'],
-    'T': ['test']
-  }
+    jQ: ['https://example.com/js/jquery-3.2.1.min', 'js/jquery-3.2.1.min'],
+    V: ['js/vue.min'],
+    T: ['test'],
+  },
 })
 ```
 
@@ -343,11 +343,11 @@ requirejs.config({
 requirejs.config({
   baseUrl: 'js',
   paths: {
-    'jQ': ['jquery-3.2.1.min'],
-    'V': ['vue.min'],
-    'T': ['../test']
+    jQ: ['jquery-3.2.1.min'],
+    V: ['vue.min'],
+    T: ['../test'],
     /* 因为指定基目录为 js/，而 test 不在其中，因此 test 就要往上走一级了 */
-  }
+  },
 })
 ```
 
@@ -361,14 +361,14 @@ require.js 原生不支持加载 css，因此必须使用 css 插件。
 requirejs.config({
   map: {
     '*': {
-      css: 'js/require.css.min'
-    }
+      css: 'js/require.css.min',
+    },
   },
   shim: {
     index_style: {
-      deps: ['css!./css/index.css']
-    }
-  }
+      deps: ['css!./css/index.css'],
+    },
+  },
 })
 ```
 
@@ -436,7 +436,7 @@ ES Module 的每个文件就是一个单独的模块，它具备单独的作用�
 const firstName = 'Michael'
 const lastName = 'Jackson'
 
-function talkWith () { }
+function talkWith() {}
 
 export { firstName, lastName, talkWith }
 ```
@@ -446,7 +446,7 @@ export { firstName, lastName, talkWith }
 ```js
 export const firstName = 'Michael'
 export const lastName = 'Jackson'
-export function talkWith () { }
+export function talkWith() {}
 ```
 
 想要引入这些被导出的变量和方法，可以这样引入：
@@ -477,13 +477,16 @@ console.log(example.lastName)
 模块的默认导出，写法和导出一个名为 `default` 的变量相同：
 
 ```js
-export default function () { /* ... */ };
+export default function () {
+  /* ... */
+}
 ```
 
 在引入默认导出的时候，不需要指定名称，引入方式：
 
 ```js
 import example from 'example'
+
 // 其实可以看做：
 // import default as example from 'example'
 ```
@@ -713,9 +716,9 @@ npm i -D babel-plugin-import
 const { override, fixBabelImports } = require('customize-cra')
 module.exports = {
   webpack: override(
-    fixBabelImports('antd', { libraryName: 'antd', style: true }),
+    fixBabelImports('antd', { libraryName: 'antd', style: true })
     // ...
-  )
+  ),
 }
 ```
 
@@ -725,11 +728,16 @@ module.exports = {
 
 ```json
 {
-  "plugins": [["import", {
-    "libraryName": "element-ui",
-    "styleLibraryName": "theme-chalk",
-    "style": true
-  }]]
+  "plugins": [
+    [
+      "import",
+      {
+        "libraryName": "element-ui",
+        "styleLibraryName": "theme-chalk",
+        "style": true
+      }
+    ]
+  ]
 }
 ```
 

@@ -6,9 +6,9 @@ categories: [AI]
 ---
 
 import { DemoShell } from '@/components/helper/demo-shell'
-import { SandboxSimple } from '../demos/build-agent-6/sandbox-simple'
 import { SandboxCode } from '../demos/build-agent-6/sandbox-code'
 import { SandboxProgressive } from '../demos/build-agent-6/sandbox-progressive'
+import { SandboxSimple } from '../demos/build-agent-6/sandbox-simple'
 import { SandboxTerminal } from '../demos/build-agent-6/sandbox-terminal'
 
 本篇介绍在 Agent 中集成沙箱，从而实现云端代码执行、文件处理等需求。
@@ -181,7 +181,7 @@ import { CommandExitError } from '@e2b/code-interpreter'
 import { tool } from 'ai'
 import { z } from 'zod'
 
-async function runCommand({ command, cwd }: { command: string, cwd?: string }) {
+async function runCommand({ command, cwd }: { command: string; cwd?: string }) {
   const sandbox = await getSandbox()
 
   try {
@@ -211,14 +211,14 @@ async function runCommand({ command, cwd }: { command: string, cwd?: string }) {
 const command = tool({
   description: '在沙箱中执行 shell 命令。适合运行测试、安装依赖、执行脚本等。',
   inputSchema: z.object({
-    command: z
-      .string().trim().min(1)
-      .describe('要执行的 shell 命令。'),
-    cwd: z
-      .string().trim().min(1).optional()
-      .describe('命令工作目录。'),
+    command: z.string().trim().min(1).describe('要执行的 shell 命令。'),
+    cwd: z.string().trim().min(1).optional().describe('命令工作目录。'),
     timeoutMs: z
-      .int().min(1000).max(120000).optional().default(30000)
+      .int()
+      .min(1000)
+      .max(120000)
+      .optional()
+      .default(30000)
       .describe('命令超时时间，单位毫秒。'),
   }),
   execute: runCommand,
@@ -234,11 +234,13 @@ const ls = tool({
   description: '列出沙箱中的目录内容。',
   inputSchema: z.object({
     path: z
-      .string().trim().min(1).optional().default('.')
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .default('.')
       .describe('要列出的目录路径，默认当前目录。'),
-    depth: z
-      .int().min(1).max(5).optional().default(1)
-      .describe('递归列出的目录深度，默认 1。'),
+    depth: z.int().min(1).max(5).optional().default(1).describe('递归列出的目录深度，默认 1。'),
   }),
   execute: async ({ path, depth }) => {
     try {
@@ -260,12 +262,8 @@ import { z } from 'zod'
 const read_file = tool({
   description: '读取沙箱中的文本文件。',
   inputSchema: z.object({
-    path: z
-      .string().trim().min(1)
-      .describe('要读取的文件路径。'),
-    maxLength: z
-      .int().min(1000).max(100000).optional().default(1000)
-      .describe('最大返回字符数。'),
+    path: z.string().trim().min(1).describe('要读取的文件路径。'),
+    maxLength: z.int().min(1000).max(100000).optional().default(1000).describe('最大返回字符数。'),
   }),
   execute: async ({ path, maxLength }) => {
     try {
@@ -318,7 +316,9 @@ const edit_file = tool({
     oldText: z.string().min(1).describe('文件中需要被替换的原始文本，必须精确匹配。'),
     newText: z.string().describe('替换后的新文本。'),
     replaceAll: z
-      .boolean().optional().default(false)
+      .boolean()
+      .optional()
+      .default(false)
       .describe('是否替换全部匹配项，默认只替换第一个。'),
   }),
   execute: async ({ path, oldText, newText, replaceAll }) => {
@@ -358,15 +358,9 @@ import { z } from 'zod'
 const glob = tool({
   description: '在沙箱中按 glob 模式查找文件路径。',
   inputSchema: z.object({
-    pattern: z
-      .string().trim().min(1)
-      .describe('glob 模式，例如 **/*.ts。'),
-    cwd: z
-      .string().trim().min(1).optional().default('.')
-      .describe('查找起始目录，默认当前目录。'),
-    maxResults: z
-      .int().min(1).max(500).optional().default(100)
-      .describe('最多返回多少条结果。'),
+    pattern: z.string().trim().min(1).describe('glob 模式，例如 **/*.ts。'),
+    cwd: z.string().trim().min(1).optional().default('.').describe('查找起始目录，默认当前目录。'),
+    maxResults: z.int().min(1).max(500).optional().default(100).describe('最多返回多少条结果。'),
   }),
   execute: async ({ pattern, cwd, maxResults }) => {
     const command = `rg --files -g ${shellQuote(pattern)} --no-ignore 2>/dev/null | sort | head -n ${maxResults}`
@@ -395,17 +389,21 @@ import { z } from 'zod'
 const grep = tool({
   description: '在沙箱中使用 ripgrep 搜索文件内容。',
   inputSchema: z.object({
-    pattern: z
-      .string().trim().min(1)
-      .describe('要搜索的文本或正则表达式。'),
+    pattern: z.string().trim().min(1).describe('要搜索的文本或正则表达式。'),
     path: z
-      .string().trim().min(1).optional().default('.')
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .default('.')
       .describe('搜索目录或文件，默认当前目录。'),
-    ignoreCase: z
-      .boolean().optional().default(false)
-      .describe('是否忽略大小写。'),
+    ignoreCase: z.boolean().optional().default(false).describe('是否忽略大小写。'),
     maxResults: z
-      .int().min(1).max(500).optional().default(100)
+      .int()
+      .min(1)
+      .max(500)
+      .optional()
+      .default(100)
       .describe('最多返回多少条匹配结果。'),
   }),
   execute: async ({ pattern, path, ignoreCase, maxResults }) => {
@@ -459,7 +457,10 @@ export async function POST(request: Request) {
   const { messages } = (await request.json()) as { messages: UIMessage[] }
   const modelMessage = await convertToModelMessages(messages)
 
-  const command = tool({ /* 从上下文中获取沙箱，初始化工具 */ })
+  const command = tool({
+    /* 从上下文中获取沙箱，初始化工具 */
+  })
+
   // ls、read_file 等工具的实现，省略
 
   const result = streamText({
@@ -485,33 +486,31 @@ export async function POST(request: Request) {
 前端的实现和之前一样，在消息的 `message.parts` 中，依据 `part.type` 区分工具调用的类别，渲染不同的组件。简化过的写法是这样的：
 
 ```tsx
-{messages.map((message, messageIndex) => (
-  <Message from={message.role} key={message.id}>
-    <MessageContent>
-      {message.parts.map((part, index) => {
-        switch (part.type) {
-          case 'text':
-            return (
-              <MessageResponse key={`${message.id}-${index}`}>
-                {part.text}
-              </MessageResponse>
-            )
+{
+  messages.map((message, messageIndex) => (
+    <Message from={message.role} key={message.id}>
+      <MessageContent>
+        {message.parts.map((part, index) => {
+          switch (part.type) {
+            case 'text':
+              return <MessageResponse key={`${message.id}-${index}`}>{part.text}</MessageResponse>
 
-          case 'tool-command':
-            return <div>...</div>
+            case 'tool-command':
+              return <div>...</div>
 
-          case 'tool-ls':
-            return <div>...</div>
+            case 'tool-ls':
+              return <div>...</div>
 
-          // ... 补全各工具调用的渲染
+            // ... 补全各工具调用的渲染
 
-          default:
-            return null
-        }
-      })}
-    </MessageContent>
-  </Message>
-))}
+            default:
+              return null
+          }
+        })}
+      </MessageContent>
+    </Message>
+  ))
+}
 ```
 
 本 Demo 中，为了简化，使用默认的通用工具调用来演示。
@@ -566,7 +565,8 @@ import { tool } from 'ai'
 import { z } from 'zod'
 
 const init_sandbox = tool({
-  description: '如有使用 Linux 沙箱的需求，例如读写文件、搜索文件或执行命令，使用此工具初始化沙箱。',
+  description:
+    '如有使用 Linux 沙箱的需求，例如读写文件、搜索文件或执行命令，使用此工具初始化沙箱。',
   inputSchema: z.object({}),
   execute: async () => {
     try {
@@ -585,7 +585,7 @@ const init_sandbox = tool({
 
 然后，根据当前是否已初始化沙箱，调整系统提示词和工具列表：
 
-```typescript {37-48}
+```typescript {38-48}
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
@@ -593,8 +593,8 @@ import {
   streamText,
   tool,
   toUIMessageStream,
-  type UIMessage,
   type ModelMessage,
+  type UIMessage,
 } from 'ai'
 import { pick } from 'lodash-es'
 import { z } from 'zod'
@@ -828,7 +828,7 @@ const decoder = new TextDecoder()
 const { sandbox, terminal } = await getTerminal({
   onData: data => {
     const text = decoder.decode(data, { stream: true })
-  	if (!text) {
+    if (!text) {
       return
     }
     // 后续处理逻辑 ...
@@ -920,7 +920,7 @@ const decoder = new TextDecoder()
 const { sandbox, terminal } = await getTerminal({
   onData: data => {
     const text = decoder.decode(data, { stream: true })
-  	if (!text) {
+    if (!text) {
       return
     }
 
@@ -978,10 +978,10 @@ async function POST(request: Request) {
       })
 
       writer.merge(toUIMessageStream({ stream: result.stream }))
-		},
-	})
+    },
+  })
 
-	return createUIMessageStreamResponse({ stream })
+  return createUIMessageStreamResponse({ stream })
 }
 ```
 
@@ -1061,11 +1061,7 @@ Vercel AI SDK 在 `useMessage` 中同样提供了 `onData` 回调，用于监听
 
 ```tsx
 import { useChat } from '@ai-sdk/react'
-import {
-  DefaultChatTransport,
-  isDataUIPart,
-  UIMessage,
-} from 'ai'
+import { DefaultChatTransport, isDataUIPart, UIMessage } from 'ai'
 
 function Chat() {
   const { error, messages, sendMessage, status, stop } = useChat<UIMessage>({
@@ -1074,7 +1070,7 @@ function Chat() {
     onData: part => {
       if (!isDataUIPart(part) && part.type === 'data-terminal-stream') {
         // part.data.text 就是收到的消息
-      	// 后续步骤 ...
+        // 后续步骤 ...
       }
     },
   })

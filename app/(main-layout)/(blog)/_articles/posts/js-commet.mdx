@@ -84,9 +84,9 @@ function fetchUserInfoApi(userId) {
  * @param {string} [country] 国家（可选）
  */
 function Person(name, age, country) {
-  this.name = name;
-  this.age = age;
-  this.country = country || 'Unknown';
+  this.name = name
+  this.age = age
+  this.country = country || 'Unknown'
 }
 ```
 
@@ -107,7 +107,7 @@ function Person(name, age, country) {
  * sum(3, 4)
  */
 function sum(a, b) {
-  return a + b;
+  return a + b
 }
 ```
 
@@ -188,7 +188,6 @@ export default {
   theme: {},
   plugins: [],
 }
-
 ```
 
 例如 `next.config.js` 配置：
@@ -425,7 +424,7 @@ function r(e) {
   return e + 2
 }
 var l = function () {
-  return console.log(111 + 1), console.log(r(222)), console.log(r(333))
+  return (console.log(111 + 1), console.log(r(222)), console.log(r(333)))
 }
 ```
 
@@ -797,8 +796,8 @@ Vite 目前仅支持这一个魔法注释，且没有在文档中给出解释。
 下面是使用示例：
 
 ```typescript
-const module1 = await import(/* @vite-ignore */ 'https://cdn.example.com/lib.js');
-const module2 = await import(/* @vite-ignore */ `./locales/${lang}.js`);
+const module1 = await import(/* @vite-ignore */ 'https://cdn.example.com/lib.js')
+const module2 = await import(/* @vite-ignore */ `./locales/${lang}.js`)
 ```
 
 以上两种方式分别是来自外部 URL 和运行时动态输入的路径来加载资源，因为 Vite 不能正常解析这些资源，所以需要使用这个魔法注释来标注出来。

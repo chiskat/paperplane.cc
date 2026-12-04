@@ -42,10 +42,10 @@ categories: [JS]
 **注意：** JS 中的 `encodeURIComponent()` 转码方法不符合 RFC 3986 规范，它不会转换 `!'()*` 这些字符，涉及到这些字符时可能与一些后端语言有出入。如果需要处理上述的情况，使用这个方法：
 
 ```js
-function fixedEncodeURIComponent (str) {
-  return encodeURIComponent(str).replace(/[!'()*]/g, function(c) {
-    return '%' + c.charCodeAt(0).toString(16);
-  });
+function fixedEncodeURIComponent(str) {
+  return encodeURIComponent(str).replace(/[!'()*]/g, function (c) {
+    return '%' + c.charCodeAt(0).toString(16)
+  })
 }
 ```
 
@@ -599,7 +599,7 @@ f2(10, 20)
 ```
 
 ```js [无法访问局部变量]
-(function(){
+;(function () {
   const a = 888
   const f3 = Function('return a')
   console.log(f3())
@@ -694,13 +694,12 @@ f2(10, 20)
 ::: code-group
 
 ```js [自动插入千分符]
-(123456.789).toLocaleString()
-(123456.789).toLocaleString('zh-CN')
+;(123456.789).toLocaleString()(123456.789).toLocaleString('zh-CN')
 // 输出：'123,456.789'
 ```
 
 ```js [保留 2 位小数]
-(123456.789).toLocaleString('zh-CN', {
+;(123456.789).toLocaleString('zh-CN', {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
 })
@@ -708,7 +707,7 @@ f2(10, 20)
 ```
 
 ```js [保留 3~5 位有效数字]
-(123456.789).toLocaleString('zh-CN', {
+;(123456.789).toLocaleString('zh-CN', {
   minimumSignificantDigits: 3,
   maximumSignificantDigits: 5,
 })
@@ -723,7 +722,7 @@ f2(10, 20)
 ::: code-group
 
 ```js [四舍五入]
-(0.45).toLocaleString('zh-CN', {
+;(0.45).toLocaleString('zh-CN', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 })
@@ -731,7 +730,7 @@ f2(10, 20)
 ```
 
 ```js {4} [银行家算法(四舍六入)]
-(0.45).toLocaleString('zh-CN', {
+;(0.45).toLocaleString('zh-CN', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
   roundingMode: 'halfEven',
@@ -746,12 +745,12 @@ f2(10, 20)
 ::: code-group
 
 ```js [输入汉字数字]
-(123456.789).toLocaleString('zh-Hans-CN-u-nu-hanidec')
+;(123456.789).toLocaleString('zh-Hans-CN-u-nu-hanidec')
 // 输出：'一二三,四五六.七八九'
 ```
 
 ```js [货币输出]
-(123456.789).toLocaleString('zh-CN', {
+;(123456.789).toLocaleString('zh-CN', {
   style: 'currency',
   currency: 'USD',
 })
@@ -759,7 +758,7 @@ f2(10, 20)
 ```
 
 ```js [百分比格式]
-(0.35).toLocaleString('zh-CN', { style: 'percent' })
+;(0.35).toLocaleString('zh-CN', { style: 'percent' })
 // 输出：'35%'
 ```
 
@@ -786,10 +785,9 @@ JS 遵循 IEEE 754 规范的双精度 64 位浮点数标准，所有的数值会
 这些方法也是基于二进制进行截断，因此也会存在 “0舍1入” 的截断问题，这会导致其截断结果不符合十进制的结果：
 
 ```js
-0.35.toFixed(1)
+;(0.35).toFixed(1)
 // 结果为：'0.3'
-
-0.45.toFixed(1)
+;(0.45).toFixed(1)
 // 结果为：'0.5'
 ```
 
@@ -1067,7 +1065,7 @@ class A {
 1 instanceof A === false
 10 instanceof A === true
 
-const a = new A
+const a = new A()
 // ↓ 以实例作为右值，调用实例上的方法，即类上定义的普通非静态方法
 10 instanceof a === false
 100 instanceof a === true
@@ -1095,7 +1093,7 @@ class MyClass {
 通常情况，数组的 `map()` 方法使用自身的构造器构造新的数组结果并返回：
 
 ```js
-class MyArray extends Array { }
+class MyArray extends Array {}
 
 const myArray = new MyArray(1, 2, 3)
 const result = myArray.map(t => t * 2)
@@ -1150,7 +1148,7 @@ class A {
 测试用例：
 
 ```js
-class B extends A { }
+class B extends A {}
 class C extends A {
   static get [Symbol.species]() {
     return A
@@ -1197,13 +1195,13 @@ const obj = {
 测试用例：
 
 ```ts
-1 + obj
+console.log(1 + obj)
 // 会打印 "hint= default"，因为 “+” 运算符对数值和字符串都可用
 
-2 * obj
+console.log(2 * obj)
 // 会打印 "hint= number"，因为 “*” 运算符是专用于数值类型的
 
-`${obj}`
+console.log(`${obj}`)
 // 会打印 "hint= string"，因为这是一个转为字符串的操作
 ```
 
@@ -1233,7 +1231,7 @@ with (a) {
 }
 
 const b = {
-  [Symbol.unscopables]: { toString: true }
+  [Symbol.unscopables]: { toString: true },
 }
 with (b) {
   toString()
@@ -1338,7 +1336,7 @@ a.concat(b) // 结果：[1, 1, [2, 2]]
 const regexp2 = new RegExp('\\d+', 'ig')
 
 // 但在正则表达式字面量中，它是合法字符，无需转义
-const regexp1 = /\d+/ig
+const regexp1 = /\d+/gi
 ```
 
 **备注：**
@@ -1500,18 +1498,18 @@ new Promise((res, rej) => {
 
   // 此返回值没有意义
   return 777
-
-}).then(data => {
-  // 回调中的 data 值为 res() 传入的值 888，而不是返回值 777
-  data === 888
-
-  // then 方法中的返回值，下一个 then 可以使用
-  return 999
-
-}).then(data2 => {
-  // 这里 data2 是上一步 return 的值 999
-  data2 === 999
 })
+  .then(data => {
+    // 回调中的 data 值为 res() 传入的值 888，而不是返回值 777
+    data === 888
+
+    // then 方法中的返回值，下一个 then 可以使用
+    return 999
+  })
+  .then(data2 => {
+    // 这里 data2 是上一步 return 的值 999
+    data2 === 999
+  })
 ```
 
 # Proxy、Reflect 相关
@@ -1544,7 +1542,7 @@ new Proxy(target, {
     // 默认行为：
     return Reflect.has(obj, propName)
     // 你可以修改这个方法，来改写 in 运算符的结果
-  }
+  },
 })
 ```
 

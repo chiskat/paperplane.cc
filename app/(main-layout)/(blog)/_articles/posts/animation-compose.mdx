@@ -9,8 +9,8 @@ categories: [React]
 import { DemoShell } from '@/components/helper/demo-shell'
 import { ModelNoTransition } from '../demos/animation-compose/model-no-transition'
 import { ModelTransitionAppear } from '../demos/animation-compose/model-transition-appear'
-import { ModelTransitionPair } from '../demos/animation-compose/model-transition-pair'
 import { ModelTransitionDone } from '../demos/animation-compose/model-transition-done'
+import { ModelTransitionPair } from '../demos/animation-compose/model-transition-pair'
 
 建议先阅读 [《FLIP 动画与实现原理》](https://paperplane.cc/post/flip-animation) 这篇博文。
 
@@ -524,34 +524,34 @@ Vue 提供了两个内置组件，它们可以用于调度过渡动画：
 </template>
 
 <script setup>
-  const props = defineProps({ show: Boolean })
+const props = defineProps({ show: Boolean })
 
-  const emit = defineEmits(['close'])
+const emit = defineEmits(['close'])
 
-  const close = () => {
-    emit('close')
-  }
+const close = () => {
+  emit('close')
+}
 </script>
 
 <style scoped>
-  .mask {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+.mask {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  .dialog {
-    display: inline-block;
-    background-color: white;
-    padding: 10px 20px;
-    border-radius: 10px;
-  }
+.dialog {
+  display: inline-block;
+  background-color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
 </style>
 ```
 
@@ -564,19 +564,19 @@ Vue 提供了两个内置组件，它们可以用于调度过渡动画：
 </template>
 
 <script setup>
-  import { ref } from 'vue'
+import { ref } from 'vue'
 
-  import Dialog from './components/Dialog.vue'
+import Dialog from './components/Dialog.vue'
 
-  const show = ref(false)
+const show = ref(false)
 
-  const toggle = () => {
-    show.value = !show.value
-  }
+const toggle = () => {
+  show.value = !show.value
+}
 
-  const close = () => {
-    show.value = false
-  }
+const close = () => {
+  show.value = false
+}
 </script>
 ```
 
@@ -606,15 +606,15 @@ Vue 提供了两个内置组件，它们可以用于调度过渡动画：
 
 ```vue
 <style scoped>
-  .v-enter-active,
-  .v-leave-active {
-    transition: opacity 500ms;
-  }
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 500ms;
+}
 
-  .v-enter-from,
-  .v-leave-to {
-    opacity: 0;
-  }
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
+}
 </style>
 ```
 
@@ -712,24 +712,24 @@ Vue 的 `<Transition>` 组件会根据子组件的 `v-if` 的显示与否，自�
 </template>
 
 <script setup>
-  import { reactive } from 'vue'
+import { reactive } from 'vue'
 
-  const list = reactive([1, 2, 3, 4, 5])
-  const shuffle = () => void list.sort(() => Math.random() - 0.5)
+const list = reactive([1, 2, 3, 4, 5])
+const shuffle = () => void list.sort(() => Math.random() - 0.5)
 </script>
 
 <style scoped>
-  .box {
-    width: 60px;
-    height: 60px;
-    background-color: skyblue;
-    color: white;
-    font-size: 30px;
-    margin: 10px;
-  }
-  .v-move {
-    transition: all 2s;
-  }
+.box {
+  width: 60px;
+  height: 60px;
+  background-color: skyblue;
+  color: white;
+  font-size: 30px;
+  margin: 10px;
+}
+.v-move {
+  transition: all 2s;
+}
 </style>
 ```
 

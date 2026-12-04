@@ -27,6 +27,7 @@ categories: [JS]
 
 JavaScript 中最简单的例子，就是 `Array.prototype.forEach()` 了：
 
+{/* prettier-ignore */}
 ```ts
 // 函数可以赋给变量
 const log = console.log
@@ -49,9 +50,10 @@ const log = console.log
 我们以 JavaScript 标准库中的函数举例：
 无副作用的函数，例如 `Array.prototype.slice()`，代码如下：
 
+{/* prettier-ignore */}
 ```ts
 let array = [1, 2, 3, 4, 5, 6]
-const result = array.slice(1,3)
+const result = array.slice(1, 3)
 
 console.log(array)  // 这里可以发现 array 并没被修改
 console.log(result)
@@ -101,7 +103,7 @@ for (let i = 0; i < array.length; ++i) {
 修改为：
 
 ```ts
-for(const item of array) {
+for (const item of array) {
   doSomething(item)
 }
 ```
@@ -213,6 +215,7 @@ const newUserList = produce(userList, draft => {
 在 [`dayjs`](https://day.js.org/zh-CN/) 发布时，它和 [`moment.js`](https://momentjs.com/) 相比除了优化了代码体积之外，最明显的一点就是：`dayjs` 的对象是不可变对象。`dayjs` 的修改时间属性的方法，全部都是返回一个新的对象，而原来的对象是绝对不会被改变的。
 这里给出代码示例：
 
+{/* prettier-ignore */}
 ```ts
 const date = dayjs('2020-01-01')
 date.format('MM-DD')  // 输出 '01-01'
@@ -265,8 +268,9 @@ function handle(input) {
 还有一种方式，就是使用 `.then()` 调用数据处理函数，并连接起来，以此来实现函数的组合。
 JS 中，`Promise` 就是原生的 thenable 对象，可以联想到这种代码：
 
+{/* prettier-ignore */}
 ```ts
-fetch('https://example.com').then(res=>res.json())
+fetch('https://example.com').then(res => res.json())
   .then(handle3)
   .then(handle2)
   .then(handle1)
@@ -300,6 +304,7 @@ function wrap(input) {
 
 此后，就可以使用 `.then()` 链来处理处理数据：
 
+{/* prettier-ignore */}
 ```ts
 function handle(input) {
   return wrap(input)
@@ -418,7 +423,7 @@ function ifElse(condFn, whenTrue, whenFlase) {
 但是，`function() {}` 也不是表达式，只有箭头函数才可以算表达式，而且箭头函数必须是 `() => ...` 的形式，不能是 `() => { ... }` 的形式，因为这样本质上还是 `function`：
 
 ```ts
-const ifElse = (condFn, whenTrue, whenFlase) => condFn() ? whenTrue() : whenFlase()
+const ifElse = (condFn, whenTrue, whenFlase) => (condFn() ? whenTrue() : whenFlase())
 ```
 
 使用方式：
@@ -583,13 +588,13 @@ const pow = curry(Math.pow)
 const square = pow(_, 2)
 square(4) // = 16
 square(7) // = 49
-[2, 3, 4].map(square) // [4, 9, 16]
+;[(2, 3, 4)].map(square) // [4, 9, 16]
 
 // cube 是计算某个数的立方的函数
 const cube = pow(_, 3)
 cube(3) // = 27
 cube(6) // = 216
-[2, 3, 4].map(cube) // [8, 27, 64]
+;[(2, 3, 4)].map(cube) // [8, 27, 64]
 ```
 
 ---
@@ -622,6 +627,7 @@ join(filter(split(toLowerCase(str), '-'), Boolean), ' ')
 
 而柯里化可以令我们预填函数的参数，从而缩减函数需求参数的个数，我们可以把需求多个参数的函数预填参数，使其最终只需求一个参数——数据输入，这样便可以应用 `pipe()`：
 
+{/* prettier-ignore */}
 ```ts
 pipe(str, [
   toLowerCase,
@@ -674,6 +680,7 @@ curriedCalc(R.__, 13, 19)(2)
 
 上面提到的 `pipe()` 函数，`ramda` 也实现了，和我们自己实现的 `package()` 函数相似：
 
+{/* prettier-ignore */}
 ```ts
 import * as R from 'ramda'
 
@@ -692,8 +699,8 @@ R.pipe(add4, treble, half)(6) // 结果：15
 以下代码展示出了二者的差异：
 
 ```ts
-import * as R from 'ramda'
 import _ from 'lodash'
+import * as R from 'ramda'
 
 // 结果相同，但参数的顺序正好相反
 R.filter(n => n > 2, [1, 2, 3, 4])
@@ -710,8 +717,8 @@ _.filter([1, 2, 3, 4])(n => n > 2) // 报错
 此外，`ramda` 的函数都不会修改原有对象，是无副作用的，但是 `lodash` 不是：
 
 ```ts
-import * as R from 'ramda'
 import _ from 'lodash'
+import * as R from 'ramda'
 
 const obj1 = { name: 'PaperPlane' }
 console.log('(lodash) obj1 = ', obj1)
@@ -822,13 +829,17 @@ R.remove(1, 1)(list)
 ```ts
 function whichTech(input = new Date().getDay()) {
   switch (input) {
-    case 1: case 3: case 5:
+    case 1:
+    case 3:
+    case 5:
       return 'React'
 
-    case 2: case 4:
+    case 2:
+    case 4:
       return 'Vue'
 
-    case 0: case 6:
+    case 0:
+    case 6:
       return 'Angular'
 
     default:
@@ -839,6 +850,7 @@ function whichTech(input = new Date().getDay()) {
 
 函数式写法：
 
+{/* prettier-ignore */}
 ```ts
 import * as R from 'ramda'
 
@@ -872,6 +884,7 @@ function squareByLimit(limit) {
 
 函数式写法：
 
+{/* prettier-ignore */}
 ```ts
 import * as R from 'ramda'
 
@@ -925,8 +938,8 @@ fetch('https://example.com')
 代码示例：
 
 ```tsx {24-30,37-38}
-import { useState } from 'react'
 import * as R from 'ramda'
+import { useState } from 'react'
 
 interface User {
   id: number
@@ -1053,8 +1066,8 @@ yarn add date-fns
 参考以下代码示例：
 
 ```ts
-import dayjs from 'dayjs'
 import { format } from 'date-fns'
+import dayjs from 'dayjs'
 
 dayjs('2019-01-01').format('YYYY-MM-DD')
 
@@ -1084,6 +1097,7 @@ format('2019-01-01', 'yyyy-MM-dd')
 import dayjs from 'dayjs'
 
 import 'dayjs/locale/zh-cn'
+
 dayjs.locale('zh-cn')
 
 dayjs('2019-01-01').format('YYYY-MM-DD dddd') // 输出： 2019-01-01 星期二
@@ -1091,7 +1105,6 @@ dayjs('2019-01-01').format('YYYY-MM-DD dddd') // 输出： 2019-01-01 星期二
 
 ```ts [使用插件扩展功能]
 import dayjs from 'dayjs'
-
 import duration from 'dayjs/plugin/duration'
 import relativeTime from 'dayjs/plugin/relativeTime'
 
@@ -1109,8 +1122,8 @@ dayjs.duration({ months: 3 }).humanize() // 输出：3 个月
 
 ```ts [配置 i18n]
 import { format } from 'date-fns'
-
 import { zhCN } from 'date-fns/locale'
+
 setDefaultOptions({ locale: zhCN })
 
 format('2019-01-01', 'yyyy-MM-dd EEEE') // 输出： 2019-01-01 星期二
@@ -1138,15 +1151,15 @@ formatDuration({ months: 3 }) // 输出：3 个月
 import { format } from 'date-fns/fp'
 
 // 以下用法返回结果相同
-format('yyyy-MM-dd', '2019-01-01')   // 参数是反过来的
-format('yyyy-MM-dd')('2019-01-01')   // 柯里化
+format('yyyy-MM-dd', '2019-01-01') // 参数是反过来的
+format('yyyy-MM-dd')('2019-01-01') // 柯里化
 format()('yyyy-MM-dd')('2019-01-01')
 format()('yyyy-MM-dd', '2019-01-01')
 ```
 
 ```ts [formatWithOption 用法]
 import { formatWithOptions } from 'date-fns/fp'
-import { zhCN, enUS } from 'date-fns/locale'
+import { enUS, zhCN } from 'date-fns/locale'
 
 // 需要使用 formatWithOptions，配置参数放在最左侧
 
@@ -1176,7 +1189,7 @@ formatWithOptions({ locale: enUS }, 'EEEE', '2019-01-01') // 输出：Tuesday
 例如，我们写一个通过递归实现求阶乘的函数：
 
 ```ts
-const factorial = n => n <= 1 ? n : n * factorial(n - 1)
+const factorial = n => (n <= 1 ? n : n * factorial(n - 1))
 ```
 
 可以发现，这里函数体中使用到了函数自身的变量名 `factorial`，这使它无法被当做表达式来使用，因为纯函数式编程中不会去专门声明一个变量或函数叫 `factorial` 的，很有可能这个函数是被 IIFE 直接调用的。
@@ -1190,13 +1203,13 @@ const factorial = n => n <= 1 ? n : n * factorial(n - 1)
 第一步，将它写成高阶形式，左边添加一个 `f =>`：
 
 ```ts
-const factorial = f => n => n <= 1 ? n : n * factorial(n - 1)
+const factorial = f => n => (n <= 1 ? n : n * factorial(n - 1))
 ```
 
 第二步，将函数中所有自身变量名都替换为 `f`：
 
 ```ts
-const factorial = f => n => n <= 1 ? n : n * f(n - 1)
+const factorial = f => n => (n <= 1 ? n : n * f(n - 1))
 ```
 
 这样，我们的改造就完成了。此时，这个函数 `factorial` 已经完全消除了对自身变量名的使用，它可以直接被当做表达式来用，完全符合函数式编程的要求。
@@ -1206,7 +1219,7 @@ const factorial = f => n => n <= 1 ? n : n * f(n - 1)
 ```ts
 import * as RA from 'ramda-adjunct'
 
-const factorial = RA.Y(f => n => n <= 1 ? n : n * f(n - 1))
+const factorial = RA.Y(f => n => (n <= 1 ? n : n * f(n - 1)))
 ```
 
 本文已经全局部署 `ramda-adjunct`，可以通过全局变量 `RA` 来访问，所以上述代码你可以直接在浏览器 F12 控制台中复制粘贴运行（注意不要复制 `import` 语句）。

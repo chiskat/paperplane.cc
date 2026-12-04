@@ -196,8 +196,8 @@ POST https://bank.com/api/transfer
 
 ```json
 {
-  amount: 10000,
-  to_account: 123456
+  "amount": 10000,
+  "to_account": 123456
 }
 ```
 
@@ -205,11 +205,11 @@ POST https://bank.com/api/transfer
 
 ```html
 <form action="https://bank.com/api/transfer" method="POST" id="form">
-  <input type="hidden" name="amount" value="10000">
-  <input type="hidden" name="to_account" value="<黑客的账户>">
+  <input type="hidden" name="amount" value="10000" />
+  <input type="hidden" name="to_account" value="<黑客的账户>" />
 </form>
 <script>
-  document.getElementById('form').submit();
+  document.getElementById('form').submit()
 </script>
 ```
 
@@ -473,10 +473,7 @@ Content-Security-Policy: script-src 'sha384-<哈希值>';
 或者 `<head>` 里面带有以下标记：
 
 ```html
-<meta
-  http-equiv="Content-Security-Policy"
-  content="script-src 'sha384-<哈希值>';"
-/>
+<meta http-equiv="Content-Security-Policy" content="script-src 'sha384-<哈希值>';" />
 ```
 
 此后，页面中使用 `<script>` 标签加载其他 JS 文件时，这个 `<script>` 标签必须携带 `integrity="sha384-<哈希值>"` 属性，浏览器还会计算这个文件的 SHA384，只有哈希计算结果和标签的属性对得上，且和响应头中的哈希值也对得上，这个 JS 文件才会被加载执行。
@@ -495,13 +492,13 @@ module.exports = {
   // ...
   output: {
     // 必须配置下面这个属性
-    crossOriginLoading: "anonymous",
+    crossOriginLoading: 'anonymous',
   },
   plugins: [
     new CspHtmlWebpackPlugin({
       // 配置参数
-    })
-  ]
+    }),
+  ],
 }
 ```
 

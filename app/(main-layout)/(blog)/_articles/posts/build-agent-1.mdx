@@ -6,9 +6,9 @@ categories: [AI]
 ---
 
 import { DemoShell } from '@/components/helper/demo-shell'
+import { BaseChat } from '../demos/build-agent-1/base-chat'
 import { Completion } from '../demos/build-agent-1/completion'
 import { CompletionMarkdown } from '../demos/build-agent-1/completion-markdown'
-import { BaseChat } from '../demos/build-agent-1/base-chat'
 
 别人开发的 Agent 用久了，肯定会有想法自己也开发一个，而且，这个开发过程能使我们更深一步理解 Agent 的实现原理。
 
@@ -194,10 +194,11 @@ pnpm add streamdown @streamdown/cjk @streamdown/code
 此外，还需要在 TailwindCSS 的全局 CSS 中添加：
 
 ```css
-@source "../node_modules/streamdown/dist/*.js";
-@source "../node_modules/@streamdown/code/dist/*.js";
-@source "../node_modules/@streamdown/cjk/dist/*.js";
-@import "streamdown/styles.css";
+@source '../node_modules/streamdown/dist/*.js';
+@source '../node_modules/@streamdown/code/dist/*.js';
+@source '../node_modules/@streamdown/cjk/dist/*.js';
+
+@import 'streamdown/styles.css';
 ```
 
 引入相关样式。

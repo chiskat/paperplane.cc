@@ -235,6 +235,7 @@ steps:
     commands:
       - pnpm i # --frozen-lockfile 在 CI 环境下自动开启
 
+
   # ...
 ```
 
@@ -474,17 +475,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
+      - name: 检出代码
+        uses: actions/checkout@v4
 
-    - name: 安装 Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'npm'
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
 
-    - name: 安装依赖
-      run: npm ci
+      - name: 安装依赖
+        run: npm ci
 
     # ...
 ```
@@ -497,17 +498,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
+      - name: 检出代码
+        uses: actions/checkout@v4
 
-    - name: 安装 Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'yarn'
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'yarn'
 
-    - name: 安装依赖
-      run: yarn install --frozen-lockfile --non-interactive
+      - name: 安装依赖
+        run: yarn install --frozen-lockfile --non-interactive
 
     # ...
 ```
@@ -520,22 +521,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
+      - name: 检出代码
+        uses: actions/checkout@v4
 
-    - name: 配置 pnpm
-      uses: pnpm/action-setup@v4
-      with:
-        version: 11
+      - name: 配置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
 
-    - name: 安装 Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'pnpm'
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
 
-    - name: 安装依赖
-      run: pnpm i
+      - name: 安装依赖
+        run: pnpm i
 
     # ...
 ```
@@ -583,19 +584,15 @@ jobs:
 而 `actions/setup-node` 在 [`/src/cache-restore.ts`](https://github.com/actions/setup-node/blob/main/src/cache-restore.ts) 中展示了如何计算 `key`：
 
 ```typescript
-const lockFilePath = cacheDependencyPath
-  ? cacheDependencyPath
-  : findLockFile(packageManagerInfo);
-const fileHash = await glob.hashFiles(lockFilePath);
+const lockFilePath = cacheDependencyPath ? cacheDependencyPath : findLockFile(packageManagerInfo)
+const fileHash = await glob.hashFiles(lockFilePath)
 
 if (!fileHash) {
-  throw new Error(
-    'Some specified paths were not resolved, unable to cache dependencies.'
-  );
+  throw new Error('Some specified paths were not resolved, unable to cache dependencies.')
 }
 
-const keyPrefix = `node-cache-${platform}-${arch}-${packageManager}`;
-const primaryKey = `${keyPrefix}-${fileHash}`;
+const keyPrefix = `node-cache-${platform}-${arch}-${packageManager}`
+const primaryKey = `${keyPrefix}-${fileHash}`
 ```
 
 这里 `key` 的计算是固定前缀 + 操作系统平台 + 架构 + 包管理工具名称，然后再加上 lock 文件的哈希；
@@ -609,7 +606,7 @@ const primaryKey = `${keyPrefix}-${fileHash}`;
 
 在源码的 [`/src/cache-utils.ts`](https://github.com/actions/setup-node/blob/main/src/cache-utils.ts) 文件中，直观地展示了如何获取包管理工具的缓存：
 
-```typescript {9,18,28}
+```typescript
 // 多余的代码已省略
 
 export const supportedPackageManagers: SupportedPackageManagers = {
@@ -617,19 +614,13 @@ export const supportedPackageManagers: SupportedPackageManagers = {
     name: 'npm',
     lockFilePatterns: ['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock'],
     getCacheFolderPath: () =>
-      getCommandOutputNotEmpty(
-        'npm config get cache',
-        'Could not get npm cache folder path'
-      )
+      getCommandOutputNotEmpty('npm config get cache', 'Could not get npm cache folder path'),
   },
   pnpm: {
     name: 'pnpm',
     lockFilePatterns: ['pnpm-lock.yaml'],
     getCacheFolderPath: () =>
-      getCommandOutputNotEmpty(
-        'pnpm store path --silent',
-        'Could not get pnpm cache folder path'
-      )
+      getCommandOutputNotEmpty('pnpm store path --silent', 'Could not get pnpm cache folder path'),
   },
   yarn: {
     name: 'yarn',
@@ -638,11 +629,11 @@ export const supportedPackageManagers: SupportedPackageManagers = {
       // 我们正常用的都是 yarn 1，所以始终运行的是 yarn cache dir
       const stdOut = yarnVersion.startsWith('1.')
         ? await getCommandOutput('yarn cache dir', projectDir)
-        : await getCommandOutput('yarn config get cacheFolder', projectDir);
-      return stdOut;
-    }
-  }
-};
+        : await getCommandOutput('yarn config get cacheFolder', projectDir)
+      return stdOut
+    },
+  },
+}
 ```
 
 原来如此！**这个插件直接调用各个包管理工具的输出缓存目录的命令！**
