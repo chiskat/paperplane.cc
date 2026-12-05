@@ -8,9 +8,9 @@
   "arrowParens": "avoid",
   "endOfLine": "lf",
   "plugins": [
-    "@ianvs/prettier-plugin-sort-imports",
     "prettier-plugin-tailwindcss",
-    "prettier-plugin-prisma"
+    "prettier-plugin-prisma",
+    "@ianvs/prettier-plugin-sort-imports"
   ],
   "importOrder": [
     "^(server|client)-only$",
