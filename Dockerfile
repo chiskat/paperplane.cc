@@ -9,8 +9,6 @@ ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 ENV TZ=Asia/Shanghai
 
-RUN pnpm add -g dotenv-cli
+COPY . ./
 
-COPY .next/standalone ./
-
-CMD ["dotenv", "-e", ".env.production.local", "-e", ".env.production", "--", "node", "server.js"]
+CMD ["node", "--env-file-if-exists=.env", "--env-file-if-exists=.env.local", "--env-file-if-exists=.env.production", "--env-file-if-exists=.env.production.local", "server.js"]
