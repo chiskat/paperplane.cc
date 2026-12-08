@@ -41,7 +41,7 @@ export async function withRedisCache<T>(
 
   const fullCacheKey = `${DEFAULT_CACHE_PREFIX}${cacheKey}`
 
-  if (process.env.CI || skipCache) {
+  if (process.env.GENERATION_STAGE || skipCache) {
     return await fn()
   }
 
@@ -83,7 +83,7 @@ async function runAndCache<T>(
 }
 
 export async function deleteCache(cacheKey: string): Promise<void> {
-  if (process.env.CI) {
+  if (process.env.GENERATION_STAGE) {
     return
   }
 

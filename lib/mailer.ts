@@ -28,7 +28,7 @@ function getDefaultFrom(): Mail.Address | string {
   return name ? { name, address } : address
 }
 
-export const mailer = process.env.CI
+export const mailer = process.env.GENERATION_STAGE
   ? (null as unknown as nodemailer.Transporter<SMTPTransport.SentMessageInfo>)
   : nodemailer.createTransport(readMailerConfig())
 

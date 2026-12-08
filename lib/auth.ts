@@ -13,7 +13,7 @@ export const auth = betterAuth({
   baseURL: process.env.NEXT_PUBLIC_BASE_URL,
   basePath: '/api/auth',
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
-  secondaryStorage: process.env.CI
+  secondaryStorage: process.env.GENERATION_STAGE
     ? undefined
     : {
         get: async key => {

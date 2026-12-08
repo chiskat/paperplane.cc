@@ -6,8 +6,8 @@
   "scripts": {
     "prepare": "husky",
     "dev": "next dev",
-    "build": "dotenv -c development -v CI=true -- next build",
-    "build:prod": "dotenv -c production -v CI=true -- next build",
+    "build": "dotenv -c development -v GENERATION_STAGE=true -- next build",
+    "build:prod": "dotenv -c production -v GENERATION_STAGE=true -- next build",
     "start": "next start",
     "start:prod": "dotenv -e .env.production.local -e .env.production -- node ./.next/standalone/server.js",
     "typegen": "next typegen",

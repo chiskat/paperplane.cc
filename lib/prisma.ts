@@ -6,7 +6,7 @@ import { PrismaClient } from '@/models/client'
 
 export const prisma =
   ((globalThis as any).prisma as PrismaClient) ||
-  (process.env.CI
+  (process.env.GENERATION_STAGE
     ? (null as unknown as PrismaClient)
     : new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.POSTGRESQL_URL }) }))
 
